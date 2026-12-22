@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RenderMark — Provenance Born at the Rendering Boundary</title>
+  <meta name="description" content="Zero-training code-to-video provenance embedded directly at the rendering boundary across HTML/SVG/JS and Manim." />
+  <link rel="stylesheet" href="styles.css?v=v5-cohesive" />
+</head>
+<body>
+  <!-- MINIMAL FLOATING TOP BAR -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#opening" class="brand">
+        <span class="brand-ring" aria-hidden="true"></span>
+        <span>RenderMark</span>
+      </a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="#specimen-anchor" id="nav-to-specimen" data-i18n="nav_micro">20× Specimen</a>
+        <a href="#blind-physics" data-i18n="nav_play">Blind &amp; Physics</a>
+        <a href="#proof" data-i18n="nav_proof">30-Scene Proof</a>
+        <a href="#systems" data-i18n="nav_sys">Systems</a>
+        <a href="#colophon" data-i18n="nav_cite">Rigor &amp; Cite</a>
+      </nav>
+      <div class="lang-switch" id="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh">中文</button>
+      </div>
+    </div>
+    <div class="scroll-hairline" aria-hidden="true"><div class="scroll-hairline-fill" id="scroll-progress"></div></div>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         CHAPTER I — SCROLL-DRIVEN MONUMENTAL HORIZON & RACK-FOCUS STAGE
+         ================================================================ -->
+    <section class="opening-track" id="opening">
+      <div class="opening-sticky" id="opening-sticky">
+        <!-- LAYER 0: COLOSSAL CURVED OPTICAL HORIZON IN DEEP VOID -->
+        <canvas id="horizon-canvas" class="horizon-canvas" aria-hidden="true"></canvas>
+
+        <!-- LAYER 1: MONUMENTAL TITLE (ZERO-JANK DUAL-LAYER GPU RACK FOCUS) -->
+        <div class="title-plane" id="title-plane">
+          <div class="title-layer title-sharp" id="title-sharp">
+            <p class="void-kicker" data-i18n="hero_kicker">Zero-Training · Code-to-Video Provenance · 32-Bit Blind Verification</p>
+            <h1 class="void-h1">
+              <span class="h1-line" data-i18n="hero_h1_1">Provenance born at the</span>
+              <span class="h1-serif" data-i18n="hero_h1_2">rendering boundary.</span>
+            </h1>
+            <p class="void-sub" data-i18n="hero_sub">
+              Keyed 32-bit export provenance woven directly inside HTML/SVG and Manim renderers—leaving flat backdrops untouched while surviving AI super-resolution, neural codecs, rotation, and speed shifts.
+            </p>
+            <div class="void-meta">
+              <span data-i18n="hero_authors">Author List (Preprint Placeholder)</span>
+              <span class="dot">·</span>
+              <span data-i18n="hero_affil">Affiliation TBD</span>
+              <span class="dot">·</span>
+              <a href="#colophon" class="void-link" data-i18n="hero_links">Paper &amp; Verify CLI ↓</a>
+            </div>
+          </div>
+          <!-- Static pre-blurred twin layer: animated purely via GPU opacity + transform (120fps, zero blur re-raster!) -->
+          <div class="title-layer title-blur" id="title-blur" aria-hidden="true">
+            <p class="void-kicker" data-i18n="hero_kicker">Zero-Training · Code-to-Video Provenance · 32-Bit Blind Verification</p>
+            <div class="void-h1">
+              <span class="h1-line" data-i18n="hero_h1_1">Provenance born at the</span>
+              <span class="h1-serif" data-i18n="hero_h1_2">rendering boundary.</span>
+            </div>
+            <p class="void-sub" data-i18n="hero_sub">
+              Keyed 32-bit export provenance woven directly inside HTML/SVG and Manim renderers—leaving flat backdrops untouched while surviving AI super-resolution, neural codecs, rotation, and speed shifts.
+            </p>
+          </div>
+          <div class="scroll-cue" id="scroll-cue">
+            <span class="cue-line" aria-hidden="true"></span>
+            <span class="cue-txt" data-i18n="scroll_cue">Scroll to enter the optical boundary</span>
+          </div>
+        </div>
+
+        <!-- LAYER 2: 3D MONOLITH RISING FROM HORIZON -> FULL INTERACTIVE 20x MICROSCOPE -->
+        <div class="monolith-plane" id="monolith-plane">
+          <div class="monolith-wrap">
+            <div class="mono-controls">
+              <div class="ctrl-cluster">
+                <div class="seg-dark" id="micro-scene-tabs" role="tablist"></div>
+                <div class="seg-dark" id="micro-method-tabs" role="tablist"></div>
+              </div>
+              <div class="ctrl-cluster">
+                <div class="seg-dark" id="micro-mode-tabs" role="tablist">
+                  <button type="button" class="sbtn active" data-mode="split" data-i18n="mode_split">20× Curtain</button>
+                  <button type="button" class="sbtn" data-mode="loupe" data-i18n="mode_loupe">4× Dual Loupe</button>
+                  <button type="button" class="sbtn" data-mode="residual" data-i18n="mode_res">Full 20× |Δ|</button>
+                </div>
+                <div class="focus-chips">
+                  <button type="button" class="fchip" id="pin-bg" data-i18n="pin_bg">Backdrop</button>
+                  <button type="button" class="fchip" id="pin-edge" data-i18n="pin_edge">Typography</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="monolith-frame spotlight-card" id="micro-box">
+              <canvas id="micro-canvas" width="1280" height="720"></canvas>
+              <div class="vp-tag tl" id="micro-badge-tl">RenderMark · Frame 63</div>
+              <div class="vp-tag tr" id="micro-badge-tr">Drag Curtain · Left RGB / Right 20× |Δ|</div>
+              <div class="vp-scale">
+                <span class="mono-xs">0</span>
+                <span class="inferno-strip" aria-hidden="true"></span>
+                <span class="mono-xs">12.8 |Δ|</span>
+              </div>
+            </div>
+
+            <div class="mono-telemetry">
+              <div class="mt-cell">
+                <span class="mt-k" data-i18n="tele_xy">Cursor</span>
+                <span class="mt-v mono" id="tele-xy">—</span>
+              </div>
+              <div class="mt-cell">
+                <span class="mt-k" data-i18n="tele_delta">Pixel |Δ|</span>
+                <span class="mt-v mono" id="tele-delta">—</span>
+              </div>
+              <div class="mt-cell">
+                <span class="mt-k" data-i18n="tele_psnr">Clip PSNR</span>
+                <span class="mt-v mono" id="tele-psnr">—</span>
+              </div>
+              <div class="mt-cell">
+                <span class="mt-k" data-i18n="tele_flatvar">Flat-Region Var</span>
+                <span class="mt-v mono" id="tele-flatvar">—</span>
+              </div>
+              <div class="mt-cell">
+                <span class="mt-k" data-i18n="tele_bgdtlab">BG dtLab</span>
+                <span class="mt-v mono" id="tele-bgdtlab">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Anchor positioned at locked monolith depth -->
+      <div id="specimen-anchor" class="specimen-anchor" aria-hidden="true"></div>
+    </section>
+
+    <!-- FLOATING MONUMENTAL METRIC STRIP (NO BOX WALLS) -->
+    <section class="metric-horizon">
+      <div class="wrap">
+        <div class="metric-row reveal">
+          <div class="m-item">
+            <div class="m-num" data-count-to="291">291<span class="m-sub">/330</span></div>
+            <div class="m-lbl" data-i18n="spec_1">Verified exact across 30 scenes × 11 attacks (p ≤ 8.44×10⁻⁶ vs. all 5 pixel baselines)</div>
+          </div>
+          <div class="m-item">
+            <div class="m-num">24<span class="m-sub">/29</span></div>
+            <div class="m-lbl" data-i18n="spec_2">Exact 0.00000 flat-region variance (cleaner than VideoSeal &amp; PixelSeal on 28/29)</div>
+          </div>
+          <div class="m-item">
+            <div class="m-num">+6.85<span class="m-sub"> ms/f</span></div>
+            <div class="m-lbl" data-i18n="spec_3">Measured end-to-end render overhead on Apple M4 · zero neural weights or GPU</div>
+          </div>
+          <div class="m-item">
+            <div class="m-num">0.71<span class="m-sub"> s</span></div>
+            <div class="m-lbl" data-i18n="spec_4">PyTorch CUDA 1D blind speed sync (39–42× faster than CPU, 0.0 drift)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER II — LIVE 2-AFC BLIND DUEL + KINETIC ANTI-PHASE PHYSICS
+         ================================================================ -->
+    <section class="cinema-chapter" id="blind-physics">
+      <div class="wrap">
+        <!-- PART A: LIVE 2-AFC BLIND DUEL WITH ANIMATED X-RAY SCAN WIPE -->
+        <div class="chapter-head reveal">
+          <p class="ch-kicker" data-i18n="duel_k">Live Perceptual Verification</p>
+          <h2 class="ch-h2" data-i18n="duel_h">Can your eyes detect a 32-bit payload in motion?</h2>
+          <p class="ch-sub" data-i18n="duel_sub">
+            Two frame-locked 720p exports play in synchrony—one untouched original, one carrying a full 32-bit RenderMark export ID. Make your call, then sweep the 20× X-ray veil across the frame.
+          </p>
+        </div>
+
+        <div class="duel-stage reveal">
+          <div class="duel-bar">
+            <div class="seg-dark" id="afc-round-tabs"></div>
+            <div class="ctrl-cluster">
+              <button type="button" class="fchip" id="afc-play-toggle" data-i18n="afc_pause">Pause Sync</button>
+              <button type="button" class="fchip" id="afc-reshuffle" data-i18n="afc_reshuffle">Reshuffle A / B</button>
+              <span class="score-tag mono" id="afc-score">0 / 0</span>
+            </div>
+          </div>
+
+          <div class="duel-pair">
+            <div class="duel-cell spotlight-card" id="afc-card-a">
+              <div class="duel-meta">
+                <span class="duel-name" data-i18n="afc_spec_a">Specimen A</span>
+                <span class="duel-state" id="afc-status-a">Hidden</span>
+              </div>
+              <div class="duel-screen">
+                <video id="afc-vid-a" loop muted playsinline autoplay preload="metadata"></video>
+                <img id="afc-xray-a" class="duel-xray-wipe" alt="20x residual X-ray" />
+              </div>
+              <button type="button" class="duel-btn" data-pick="A" data-i18n="afc_pick_a">Mark Specimen A as Watermarked</button>
+            </div>
+
+            <div class="duel-cell spotlight-card" id="afc-card-b">
+              <div class="duel-meta">
+                <span class="duel-name" data-i18n="afc_spec_b">Specimen B</span>
+                <span class="duel-state" id="afc-status-b">Hidden</span>
+              </div>
+              <div class="duel-screen">
+                <video id="afc-vid-b" loop muted playsinline autoplay preload="metadata"></video>
+                <img id="afc-xray-b" class="duel-xray-wipe" alt="20x residual X-ray" />
+              </div>
+              <button type="button" class="duel-btn" data-pick="B" data-i18n="afc_pick_b">Mark Specimen B as Watermarked</button>
+            </div>
+          </div>
+
+          <div class="duel-verdict" id="afc-reveal-banner" hidden>
+            <p class="dv-text" id="afc-reveal-text"></p>
+            <div class="dv-actions">
+              <button type="button" class="btn-luminous" id="afc-xray-toggle">Sweep 20× X-Ray</button>
+              <button type="button" class="fchip" id="afc-next-round" data-i18n="afc_next">Next Scene →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART B: KINETIC ANTI-PHASE 3D-PLANE PHYSICS LAB -->
+        <div class="physics-divider"></div>
+
+        <div class="chapter-head reveal">
+          <p class="ch-kicker" data-i18n="phys_k">Anti-Phase Signal Physics &amp; Gram Invariance</p>
+          <h2 class="ch-h2" data-i18n="phys_h">Cancel in the frame mean. Survive without masks.</h2>
+          <p class="ch-sub" data-i18n="phys_sub">
+            Toggle Global Deflicker to launch a mean-subtraction scan wave, or trigger a live 180° rotation and static PiP inset to watch why balanced foreground objects and G = XXᵀ stay locked.
+          </p>
+        </div>
+
+        <div class="physics-stage spotlight-card reveal">
+          <div class="physics-top">
+            <div class="seg-dark" id="sim-policy-tabs">
+              <button type="button" class="sbtn" data-policy="global" data-i18n="wb_pol_global">Global Shift (+Δ)</button>
+              <button type="button" class="sbtn active" data-policy="object" data-i18n="wb_pol_object">Balanced Object (+Δ / −Δ)</button>
+            </div>
+            <div class="toggle-cluster">
+              <label class="toggle-pill"><input type="checkbox" id="sim-deflicker" /><span class="tp-track"></span><span data-i18n="wb_t_deflicker">Global Deflicker</span></label>
+              <label class="toggle-pill"><input type="checkbox" id="sim-rot180" /><span class="tp-track"></span><span data-i18n="wb_t_rot180">180° Rotation</span></label>
+              <label class="toggle-pill"><input type="checkbox" id="sim-pip" /><span class="tp-track"></span><span data-i18n="wb_t_pip">PiP Overlay</span></label>
+            </div>
+          </div>
+
+          <div class="physics-split">
+            <div class="phys-col">
+              <div class="phys-label">
+                <span data-i18n="wb_pane_l">Rendered Spatial Planes (Live Physics)</span>
+                <span class="mono-xs dim" id="sim-frame-readout">t = 000 / 160</span>
+              </div>
+              <canvas id="sim-scene-canvas" width="600" height="350"></canvas>
+              <div class="phys-scrub">
+                <button type="button" class="fchip" id="sim-play-btn" data-i18n="wb_pause">Pause</button>
+                <input type="range" class="hair-range" id="sim-slider" min="0" max="159" value="0" aria-label="Frame index" />
+                <span class="mono-xs dim" data-i18n="wb_period">P = 160f</span>
+              </div>
+            </div>
+
+            <div class="phys-col">
+              <div class="phys-label">
+                <span data-i18n="wb_pane_r">Dual Oscilloscope &amp; Split-Pilot Decoder</span>
+                <span class="mono-xs accent" id="sim-route-tag">Zero-Mean Objects</span>
+              </div>
+              <canvas id="sim-scope-canvas" width="600" height="252"></canvas>
+              <div class="phys-stats">
+                <div class="ps-item">
+                  <span class="mt-k" data-i18n="wb_k_mean">Frame Mean</span>
+                  <span class="mono ps-v" id="sim-mean-val">0.000</span>
+                </div>
+                <div class="ps-item">
+                  <span class="mt-k" data-i18n="wb_k_snr">Split-Pilot SNR</span>
+                  <span class="mono ps-v" id="sim-snr-val">+18.4 dB</span>
+                </div>
+                <div class="ps-item">
+                  <span class="mt-k" data-i18n="wb_k_hex">Decoded 32-Bit</span>
+                  <span class="mono ps-v" id="sim-hex-val">0xD1ADB7C9</span>
+                </div>
+                <div class="ps-item">
+                  <span class="mt-k" data-i18n="wb_k_verdict">Verdict</span>
+                  <span class="mono ps-status pass" id="sim-verdict">VERIFIED 32/32</span>
+                </div>
+              </div>
+              <p class="phys-explain" id="sim-explain"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER III — 30-SCENE STRESS CINEMA & LUMINOUS MATRIX
+         ================================================================ -->
+    <section class="proof-chapter" id="proof">
+      <div class="wrap">
+        <div class="chapter-head reveal">
+          <p class="ch-kicker" data-i18n="st4_kicker">30 Scenes · 11 Modern Attacks · 2,310 Clips · RTX 4090 D</p>
+          <h2 class="ch-h2" data-i18n="st4_h2">Spatial watermarks collapse. RenderMark walks through.</h2>
+          <p class="ch-sub" data-i18n="st4_lead">
+            Matched 32-bit net payloads evaluated uniformly under frozen 1% empirical wrong-key cutoffs (0/30 clean FP on 6/7 methods; RivaGAN 1/30).
+          </p>
+        </div>
+
+        <div class="attack-cinema spotlight-card reveal" id="attack-cinema">
+          <div class="ac-top">
+            <div class="seg-dark" id="arena-scene-tabs"></div>
+            <div class="ac-readout mono-xs">
+              <span id="arena-psnr-readout">PSNR —</span>
+              <span class="dot">·</span>
+              <span id="arena-hex-readout">0x—</span>
+            </div>
+          </div>
+
+          <div class="atk-ribbon" id="arena-attack-tabs" role="tablist"></div>
+
+          <div class="ac-grid">
+            <div class="ac-video-col">
+              <div class="ac-screen">
+                <video id="arena-video" loop muted playsinline autoplay controls></video>
+              </div>
+              <div class="ac-cap">
+                <strong id="arena-atk-title">—</strong>
+                <span id="arena-atk-desc">—</span>
+              </div>
+            </div>
+
+            <div class="ac-meter-col">
+              <div class="phys-label">
+                <span data-i18n="arena_sc_l">Full-Clip Verification (7 Methods)</span>
+                <span class="mono-xs dim" data-i18n="arena_sc_r">32-bit exact + 1% FPR</span>
+              </div>
+              <div class="meter-rows" id="arena-scorecard"></div>
+              <p class="ac-foot" data-i18n="arena_foot">
+                Scores match full-clip decoding (paper Fig. 4). Video shows the RenderMark clip; PSNR compares attacked vs. marked master. *DWT-DCT-SVD &amp; RivaGAN use registered-payload verification.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="matrix-stage spotlight-card reveal">
+          <div class="ms-head">
+            <div>
+              <p class="ch-kicker" data-i18n="mat_k">Complete 30-Scene Matrix</p>
+              <h3 class="ms-h3" data-i18n="mat_title">Verified Exact 32-Bit Recovery</h3>
+            </div>
+            <div class="ms-controls">
+              <button type="button" class="contrast-toggle" id="matrix-killer-toggle" data-i18n="mat_killer_btn">Spotlight Killer Gap</button>
+              <div class="seg-dark" id="matrix-slice-tabs"></div>
+            </div>
+          </div>
+
+          <div class="ms-inspector" id="matrix-inspector" data-i18n="mat_hint">
+            Hover or tap any cell to inspect verified exact count, detection rate, bit accuracy, attack PSNR, and 30-scene sign-test significance.
+          </div>
+
+          <div class="ms-scroll">
+            <table class="proof-table" id="heat-table"></table>
+          </div>
+
+          <div class="ms-foot">
+            <span data-i18n="mat_foot_1">Uniform RTX 4090 D evaluation across 2,310 clips · Paired 30-scene sign test vs. all 5 pixel baselines: p ≤ 8.44×10⁻⁶.</span>
+            <span data-i18n="mat_foot_2">*Spectral-LPIPS is a calibrated surrogate; adapted 720p official UnMarker (3/6 RM vs. 6/6 PixelSeal/TrustMark-Q) is reported in Boundaries.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER IV — SYSTEMS, CAUSAL ABLATION & PROPOSITION 1 (GRAPHITE)
+         ================================================================ -->
+    <section class="systems-chapter" id="systems">
+      <div class="wrap">
+        <div class="chapter-head reveal">
+          <p class="ch-kicker" data-i18n="sys_k">Systems &amp; Causal Evidence</p>
+          <h2 class="ch-h2" data-i18n="sys_h">Why renderer access matters—measured to the millisecond.</h2>
+        </div>
+
+        <div class="sys-grid">
+          <!-- EXECUTION GAP CROSS-SECTION -->
+          <article class="sys-card span-7 graphite-surface spotlight-card reveal">
+            <p class="ch-kicker" data-i18n="t1_k">The Execution Provenance Gap</p>
+            <h3 class="sys-h3" data-i18n="t1_h">Four stages where provenance lives or dies.</h3>
+            <div class="gap-stack">
+              <div class="gs-row">
+                <span class="gs-name" data-i18n="l1_tag">Source Code</span>
+                <span class="gs-desc" data-i18n="l1_desc">Different scripts render byte-identical MP4s. Lexical marks evaporate at export.</span>
+                <span class="gs-val bad mono" data-i18n="l1_stat">0%</span>
+              </div>
+              <div class="gs-row">
+                <span class="gs-name" data-i18n="l2_tag">Diffusion Latents</span>
+                <span class="gs-desc" data-i18n="l2_desc">Deterministic Chromium &amp; Cairo have no stochastic Gaussian noise manifold.</span>
+                <span class="gs-val bad mono" data-i18n="l2_stat">N/A</span>
+              </div>
+              <div class="gs-row">
+                <span class="gs-name" data-i18n="l3_tag">Post-Hoc Pixels</span>
+                <span class="gs-desc" data-i18n="l3_desc">2D noise mars flat fills &amp; typography, and collapses under AI super-resolution.</span>
+                <span class="gs-val warn mono" data-i18n="l3_stat">0–2/30</span>
+              </div>
+              <div class="gs-row active">
+                <span class="gs-name" data-i18n="l4_tag">RenderMark Boundary</span>
+                <span class="gs-desc" data-i18n="l4_desc">Area-balanced anti-phase object paint (+Δ / −Δ) + mask-free Gram extraction.</span>
+                <span class="gs-val good mono" data-i18n="l4_stat">29/30</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ANIMATED 2x2 CAUSAL ABLATION -->
+          <article class="sys-card span-5 graphite-surface spotlight-card reveal">
+            <p class="ch-kicker" data-i18n="t2_k">2×2 Controlled Causal Ablation</p>
+            <h3 class="sys-h3" data-i18n="t2_h">Isolating render-time object access.</h3>
+            <div class="abl-switches">
+              <label class="toggle-pill"><input type="checkbox" id="abl-obj-toggle" checked /><span class="tp-track"></span><span data-i18n="abl_sw_obj">Balanced Object Policy</span></label>
+              <label class="toggle-pill"><input type="checkbox" id="abl-clk-toggle" /><span class="tp-track"></span><span data-i18n="abl_sw_clk">Legacy Motion Clock</span></label>
+            </div>
+            <div class="abl-grid" id="ablation-readout"></div>
+            <p class="abl-note" id="ablation-delta-note"></p>
+          </article>
+
+          <!-- CUDA SPEED SYNC & PROPOSITION 1 -->
+          <article class="sys-card span-5 graphite-aurora spotlight-card reveal">
+            <p class="ch-kicker" data-i18n="t3_k">PyTorch CUDA 1D Blind Sync</p>
+            <div class="big-stat">0.71<span class="big-unit" data-i18n="t3_unit"> s / clip</span></div>
+            <p class="sys-sub" data-i18n="t3_sub">39–42× faster than CPU (29.64 s) · 0.0 max drift across 48/48 clips · 839 MiB VRAM.</p>
+            <div class="sp-pills" id="speed-mode-tabs">
+              <button type="button" class="sp-btn" data-speed-mode="fixed" data-i18n="sp_t_fixed">Fixed 1.00×</button>
+              <button type="button" class="sp-btn" data-speed-mode="asym" data-i18n-html="sp_t_asym">Asym. 4,095</button>
+              <button type="button" class="sp-btn active" data-speed-mode="sym" data-i18n-html="sp_t_sym">Sym. 32,768</button>
+            </div>
+            <div class="sp-bars" id="speed-chart"></div>
+            <p class="sp-story" id="speed-story"></p>
+          </article>
+
+          <!-- END-TO-END LATENCY -->
+          <article class="sys-card span-7 graphite-surface spotlight-card reveal">
+            <p class="ch-kicker" data-i18n="t4_k">Apple M4 · 6 Stratified Scenes (1,155 Frames)</p>
+            <h3 class="sys-h3" data-i18n="t4_h">+6.85 ms/frame. Zero GPU or neural weights at export.</h3>
+            <p class="sys-sub" data-i18n="t4_sub">Clean &amp; RenderMark measured directly (2 paired trials, RGB SHA-256 matched); post-hoc totals sum clean render + frozen embedding + I/O (excl. model load).</p>
+            <div class="e2e-list" id="e2e-list"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER V — RIGOR, HONEST BOUNDARIES & COLOPHON (SERENE OBSIDIAN)
+         ================================================================ -->
+    <section class="colophon-chapter" id="colophon">
+      <div class="wrap">
+        <div class="chapter-head reveal">
+          <p class="ch-kicker" data-i18n="ap_kicker">Out-of-Sample Rigor &amp; Honest Boundaries</p>
+          <h2 class="ch-h2" data-i18n="ap_h2">Audited generalization. Explicit physical limits.</h2>
+        </div>
+
+        <div class="audit-strip reveal">
+          <div class="au-cell">
+            <div class="au-v mono" data-i18n="loso_1_v">28 / 28</div>
+            <div class="au-k" data-i18n="loso_1_k">24-Group LOSO CV unchanged</div>
+          </div>
+          <div class="au-cell">
+            <div class="au-v mono" data-i18n="loso_2_v">0.990%</div>
+            <div class="au-k" data-i18n="loso_2_k">Held-out wrong-key FPR (208/21k)</div>
+          </div>
+          <div class="au-cell">
+            <div class="au-v mono" data-i18n="loso_3_v">0 / 30</div>
+            <div class="au-k" data-i18n="loso_3_k">Cross-engine HTML ↔ Manim clean FP</div>
+          </div>
+          <div class="au-cell">
+            <div class="au-v mono" data-i18n="loso_4_v">0 / 269</div>
+            <div class="au-k" data-i18n="loso_4_k">Extended clean audit (2.33 cutoff)</div>
+          </div>
+        </div>
+
+        <details class="eq-drawer reveal">
+          <summary data-i18n="math_drawer_sum">Formal mathematical specification (Eq. 1–7 &amp; Proposition 1)</summary>
+          <div class="eq-grid">
+            <div class="eq-card">
+              <span class="eq-k">Eq. 1 · Paint Interception</span>
+              <code>X<sub>t</sub><sup>w</sup> = Raster(C, τ<sub>t</sub>, { clip(c<sub>o,t</sub> + q<sub>o</sub> d<sub>t</sub>) }<sub>o</sub>), q<sub>o</sub> ∈ {−1, 0, +1}</code>
+            </div>
+            <div class="eq-card">
+              <span class="eq-k">Eq. 4 · Anti-Phase Cancellation</span>
+              <code>Δ̄<sub>t</sub> = (a<sub>t</sub> − b<sub>t</sub>) d<sub>t</sub> ≈ 0,  μ<sub>A</sub>(Δ<sub>t</sub>) − μ<sub>B</sub>(Δ<sub>t</sub>) = 2 d<sub>t</sub></code>
+            </div>
+            <div class="eq-card">
+              <span class="eq-k">Eq. 5–7 · Blind Gram Cross-Fitting</span>
+              <code>G = X X<sup>⊤</sup>,  S<sub>X</sub> = (1 / 2√E) Σ<sub>i=1,2</sub> [ u<sub>i</sub>(θ<sub>i</sub>)<sup>⊤</sup> G u<sub>3−i</sub>(θ<sub>i</sub>) / √(‖w<sub>i</sub>‖² + 0.12E) ]</code>
+            </div>
+            <div class="eq-card">
+              <span class="eq-k">Prop. 1 · Bonferroni Ceiling</span>
+              <code>Z ≤ −Φ<sup>−1</sup>(2 / (N<sub>O</sub> + 1)) ⇒ 3.2972 (4,095) → 3.8419 (32,768)</code>
+            </div>
+          </div>
+        </details>
+
+        <div class="bounds-list reveal">
+          <div class="b-row">
+            <span class="b-num mono">01</span>
+            <div>
+              <h4 data-i18n="b1_h">Local Temporal Smoothing</h4>
+              <p data-i18n-html="b1_p">Strong 5-frame temporal averaging attenuates our 3.75–7.50 Hz carrier (<strong>1/30</strong> vs. PixelSeal 29/30)—a structural trade-off of temporal carriers.</p>
+            </div>
+          </div>
+          <div class="b-row">
+            <span class="b-num mono">02</span>
+            <div>
+              <h4 data-i18n="b2_h">Low-Bitrate HEVC &amp; Sparse Wireframes</h4>
+              <p data-i18n-html="b2_p">Aggressive HEVC CRF30 drops exact recovery to <strong>13/30</strong> (25/30 detected), and one ultra-sparse wireframe (<code>black_unit_circle_sine</code>, 0/11) accounts for 11/39 misses.</p>
+            </div>
+          </div>
+          <div class="b-row">
+            <span class="b-num mono">03</span>
+            <div>
+              <h4 data-i18n="b3_h">Per-Frame Randomized Optimization</h4>
+              <p data-i18n-html="b3_p">Our 720p short-budget adaptation of official <code>UnMark.do_batch</code> (3+2 steps, 3×3 kernel, 33.76 dB) lowers RenderMark, RM-Global &amp; VideoSeal to <strong>3/6</strong> vs. PixelSeal/TrustMark-Q 6/6.</p>
+            </div>
+          </div>
+          <div class="b-row">
+            <span class="b-num mono">04</span>
+            <div>
+              <h4 data-i18n="b4_h">8-Bit Dark Fields &amp; Human Study</h4>
+              <p data-i18n="b4_p">Uniform dark backgrounds (luma 20–65) expose 1-step 8-bit quantization (10-bit rendering mitigates directly). Independent observer recruitment on our packaged 12-scene 2-AFC study is ongoing.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cite-grid reveal">
+          <div class="cite-box">
+            <div class="cite-top">
+              <span class="ch-kicker" data-i18n="cite_bib_h">BibTeX Citation (Preprint Placeholder)</span>
+              <button type="button" class="fchip" id="copy-bibtex" data-i18n="copy_bib">Copy</button>
+            </div>
+            <pre class="cite-pre" id="bibtex-code">@article{rendermark2026,
+  title   = {RenderMark: Preserving Provenance from LLM-Generated Code to Video},
+  author  = {Author List TBD},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</pre>
+          </div>
+          <div class="cite-box">
+            <div class="cite-top">
+              <span class="ch-kicker" data-i18n="cite_cli_h">One-Command Frozen Verification</span>
+              <button type="button" class="fchip" id="copy-cli" data-i18n="copy_cli">Copy</button>
+            </div>
+            <pre class="cite-pre" id="cli-code"># Verify all 21 SHA-256 frozen JSONs &amp; paper numbers
+python3 experiments/verify_results.py
+
+# Run core + Manim test suites (68 + 4 tests)
+PYTHONPATH=. python3 -m unittest discover -s tests -p "test_*.py"</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <div class="brand"><span class="brand-ring" aria-hidden="true"></span><span>RenderMark</span></div>
+      <span class="footer-note" data-i18n="footer_r">All metrics bound to SHA-256 frozen benchmark JSONs · Zero external trackers</span>
+    </div>
+  </footer>
+
+  <script src="data/benchmark_data.js?v=v5-cohesive"></script>
+  <script src="data/i18n.js?v=v5-cohesive"></script>
+  <script src="app.js?v=v5-cohesive"></script>
+</body>
+</html>
