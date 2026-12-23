@@ -31,152 +31,152 @@ window.RENDERMARK_DATA = {
   ],
   "hero_scenes": [
     {
-      "id": "bright_html",
-      "scene": "glm_low/vvb_D0088/shot_03",
-      "title": "Bright HTML \u00b7 D0088-03",
+      "id": "bright_editorial",
+      "scene": "frontier/gpt_01_climate_orbit",
+      "title": "Swiss Editorial \u00b7 A Warming World",
       "engine": "HTML / SVG / JS",
-      "frame": 126,
+      "frame": 120,
       "roi": [
-        880,
-        105,
+        680,
+        120,
         320,
         180
       ],
       "default_loupe": [
-        0.76,
-        0.28
+        0.64,
+        0.42
       ],
       "route": "object_zero_mean",
       "metrics": {
         "unified": {
-          "psnr": 48.32,
+          "psnr": 51.23,
           "flat_var": 0.0,
-          "bg_dtlab": 0.0,
-          "bg_max_abs": 0
+          "bg_dtlab": 0.009033,
+          "bg_max_abs": 2
         },
         "videoseal": {
-          "psnr": 51.43,
-          "flat_var": 0.01074,
-          "bg_dtlab": 2.2e-05,
-          "bg_max_abs": 5
+          "psnr": 49.1,
+          "flat_var": 0.02576,
+          "bg_dtlab": 0.136856,
+          "bg_max_abs": 6
         },
         "pixelseal": {
-          "psnr": 52.7,
-          "flat_var": 0.02751,
-          "bg_dtlab": 5.6e-05,
+          "psnr": 51.16,
+          "flat_var": 0.02617,
+          "bg_dtlab": 0.047348,
           "bg_max_abs": 6
         },
         "trustmark_q": {
-          "psnr": 43.96,
-          "flat_var": 0.12328,
-          "bg_dtlab": null,
-          "bg_max_abs": null
+          "psnr": 45.01,
+          "flat_var": 0.12015,
+          "bg_dtlab": 0.679513,
+          "bg_max_abs": 17
         }
       }
     },
     {
-      "id": "dark_html",
-      "scene": "glm_low/vvb_W0052/shot_02",
-      "title": "Dark HTML \u00b7 W0052-02",
-      "engine": "HTML / SVG / JS",
-      "frame": 63,
+      "id": "calibre_3d",
+      "scene": "frontier/demo4_optical_calibre_en",
+      "title": "Luxury 3D \u00b7 Optical Calibre 32",
+      "engine": "Blender 3D / EEVEE",
+      "frame": 288,
       "roi": [
-        566,
-        60,
-        320,
-        180
+        460,
+        140,
+        360,
+        200
       ],
       "default_loupe": [
-        0.56,
-        0.26
+        0.5,
+        0.44
       ],
-      "route": "object_zero_mean",
+      "route": "global_zero_grain",
       "metrics": {
         "unified": {
-          "psnr": 51.12,
+          "psnr": 47.06,
           "flat_var": 0.0,
-          "bg_dtlab": 0.0,
-          "bg_max_abs": 0
+          "bg_dtlab": 0.715673,
+          "bg_max_abs": 2
         },
         "videoseal": {
-          "psnr": 47.97,
-          "flat_var": 0.05512,
-          "bg_dtlab": 0.012296,
-          "bg_max_abs": 5
+          "psnr": 47.01,
+          "flat_var": 0.30685,
+          "bg_dtlab": 0.000101,
+          "bg_max_abs": 4
         },
         "pixelseal": {
-          "psnr": 48.72,
-          "flat_var": 0.10968,
-          "bg_dtlab": 0.008084,
+          "psnr": 45.41,
+          "flat_var": 0.70421,
+          "bg_dtlab": 0.000115,
           "bg_max_abs": 4
         },
         "trustmark_q": {
-          "psnr": 42.36,
-          "flat_var": 0.28663,
-          "bg_dtlab": null,
-          "bg_max_abs": null
+          "psnr": 42.47,
+          "flat_var": 0.74306,
+          "bg_dtlab": 0.000317,
+          "bg_max_abs": 25
         }
       }
     },
     {
-      "id": "black_manim",
-      "scene": "black_pythagorean_proof",
-      "title": "Black Manim \u00b7 Pythagorean Proof",
+      "id": "manim_eigen",
+      "scene": "frontier/gpt_04_manim_eigen_shear",
+      "title": "Black Manim \u00b7 Eigenvectors Shear",
       "engine": "Manim / Cairo",
-      "frame": 126,
+      "frame": 120,
       "roi": [
-        350,
-        180,
+        820,
+        160,
         320,
         180
       ],
       "default_loupe": [
-        0.42,
-        0.44
+        0.74,
+        0.36
       ],
       "route": "object_zero_mean",
       "metrics": {
         "unified": {
-          "psnr": 57.52,
+          "psnr": 53.19,
           "flat_var": 0.0,
           "bg_dtlab": 0.0,
-          "bg_max_abs": 0
+          "bg_max_abs": 1
         },
         "videoseal": {
-          "psnr": 50.15,
-          "flat_var": 0.02326,
-          "bg_dtlab": 0.000276,
-          "bg_max_abs": 5
+          "psnr": 46.69,
+          "flat_var": 0.05424,
+          "bg_dtlab": 0.359493,
+          "bg_max_abs": 6
         },
         "pixelseal": {
-          "psnr": 44.24,
-          "flat_var": 0.05019,
-          "bg_dtlab": 0.000999,
-          "bg_max_abs": 5
+          "psnr": 44.43,
+          "flat_var": 0.05849,
+          "bg_dtlab": 0.831068,
+          "bg_max_abs": 6
         },
         "trustmark_q": {
-          "psnr": 48.43,
-          "flat_var": 0.04319,
-          "bg_dtlab": null,
-          "bg_max_abs": null
+          "psnr": 40.9,
+          "flat_var": 0.20434,
+          "bg_dtlab": 0.418209,
+          "bg_max_abs": 15
         }
       }
     }
   ],
   "arena": {
-    "bright_html": {
-      "id": "bright_html",
-      "scene": "glm_low/vvb_D0088/shot_03",
-      "title": "Bright HTML \u00b7 D0088-03",
+    "editorial_compute": {
+      "id": "editorial_compute",
+      "scene": "frontier/gemini_01_editorial_compute",
+      "title": "Editorial Compute \u00b7 Scaling Curve",
       "engine": "HTML / SVG / JS",
       "attacks": [
         {
-          "key": "realesrgan_wash_crf28",
-          "label": "Real-ESRGAN Wash",
-          "desc": "4\u00d7 blind AI super-resolution + downscale",
-          "video": "assets/videos/bright_html_realesrgan_wash_crf28.mp4",
-          "psnr": 28.24,
-          "payload_hex": "a5ca86c7",
+          "key": "compressai_q3_crf28",
+          "label": "CompressAI Neural Q3",
+          "desc": "Learned hyperprior neural compression",
+          "video": "assets/videos/editorial_compute_compressai_q3_crf28.mp4",
+          "psnr": 32.69,
+          "payload_hex": "724489f5",
           "scores": [
             {
               "key": "unified",
@@ -185,78 +185,78 @@ window.RENDERMARK_DATA = {
               "total_bits": 32,
               "verified": true,
               "detected": true,
-              "decoded_hex": "a5ca86c7",
+              "decoded_hex": "724489f5",
               "known_payload": false
             },
             {
               "key": "legacy",
               "name": "RM-Global",
-              "matched_bits": 32,
+              "matched_bits": 17,
               "total_bits": 32,
-              "verified": true,
+              "verified": false,
               "detected": true,
-              "decoded_hex": "a5ca86c7",
+              "decoded_hex": "10a805eb",
               "known_payload": false
             },
             {
               "key": "trustmark_q",
               "name": "TrustMark-Q",
-              "matched_bits": 25,
+              "matched_bits": 32,
               "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "b18c86cd",
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "724489f5",
               "known_payload": false
             },
             {
               "key": "pixelseal",
               "name": "PixelSeal",
-              "matched_bits": 22,
+              "matched_bits": 30,
               "total_bits": 32,
               "verified": false,
               "detected": true,
-              "decoded_hex": "949208c7",
+              "decoded_hex": "72449bf5",
               "known_payload": false
             },
             {
               "key": "videoseal",
               "name": "VideoSeal",
-              "matched_bits": 18,
+              "matched_bits": 23,
               "total_bits": 32,
               "verified": false,
-              "detected": false,
-              "decoded_hex": "3093c44c",
+              "detected": true,
+              "decoded_hex": "225086f1",
               "known_payload": false
             },
             {
               "key": "dwtdctsvd",
               "name": "DWT-DCT-SVD",
-              "matched_bits": 19,
+              "matched_bits": 21,
               "total_bits": 32,
               "verified": false,
-              "detected": true,
-              "decoded_hex": "74c20678",
+              "detected": false,
+              "decoded_hex": "33f7c5fd",
               "known_payload": true
             },
             {
               "key": "rivagan",
               "name": "RivaGAN",
-              "matched_bits": 16,
+              "matched_bits": 20,
               "total_bits": 32,
               "verified": false,
               "detected": false,
-              "decoded_hex": "af2fc94a",
+              "decoded_hex": "5061c3db",
               "known_payload": true
             }
           ]
         },
         {
-          "key": "compressai_q3_crf28",
-          "label": "CompressAI Neural Q3",
-          "desc": "Learned hyperprior neural compression",
-          "video": "assets/videos/bright_html_compressai_q3_crf28.mp4",
-          "psnr": 32.67,
-          "payload_hex": "a5ca86c7",
+          "key": "rot180_crf28",
+          "label": "180\u00b0 Rotation",
+          "desc": "Full orientation inversion (no TTA)",
+          "video": "assets/videos/editorial_compute_rot180_crf28.mp4",
+          "psnr": 37.58,
+          "payload_hex": "724489f5",
           "scores": [
             {
               "key": "unified",
@@ -265,17 +265,97 @@ window.RENDERMARK_DATA = {
               "total_bits": 32,
               "verified": true,
               "detected": true,
-              "decoded_hex": "a5ca86c7",
+              "decoded_hex": "724489f5",
               "known_payload": false
             },
             {
               "key": "legacy",
               "name": "RM-Global",
+              "matched_bits": 16,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "50aa7b5d",
+              "known_payload": false
+            },
+            {
+              "key": "trustmark_q",
+              "name": "TrustMark-Q",
+              "matched_bits": 15,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "1e3b0fbf",
+              "known_payload": false
+            },
+            {
+              "key": "pixelseal",
+              "name": "PixelSeal",
+              "matched_bits": 21,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "b1698174",
+              "known_payload": false
+            },
+            {
+              "key": "videoseal",
+              "name": "VideoSeal",
+              "matched_bits": 19,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "d1969f35",
+              "known_payload": false
+            },
+            {
+              "key": "dwtdctsvd",
+              "name": "DWT-DCT-SVD",
+              "matched_bits": 15,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "ddc7c100",
+              "known_payload": true
+            },
+            {
+              "key": "rivagan",
+              "name": "RivaGAN",
+              "matched_bits": 22,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "4061c3f7",
+              "known_payload": true
+            }
+          ]
+        },
+        {
+          "key": "hqdn3d_spatial_crf28",
+          "label": "Spatial HQDN3D",
+          "desc": "Strong spatial low-pass denoising",
+          "video": "assets/videos/editorial_compute_hqdn3d_spatial_crf28.mp4",
+          "psnr": 36.71,
+          "payload_hex": "724489f5",
+          "scores": [
+            {
+              "key": "unified",
+              "name": "RenderMark",
               "matched_bits": 32,
               "total_bits": 32,
               "verified": true,
               "detected": true,
-              "decoded_hex": "a5ca86c7",
+              "decoded_hex": "724489f5",
+              "known_payload": false
+            },
+            {
+              "key": "legacy",
+              "name": "RM-Global",
+              "matched_bits": 16,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "50aa7b5d",
               "known_payload": false
             },
             {
@@ -285,27 +365,267 @@ window.RENDERMARK_DATA = {
               "total_bits": 32,
               "verified": true,
               "detected": true,
-              "decoded_hex": "a5ca86c7",
+              "decoded_hex": "724489f5",
               "known_payload": false
             },
             {
               "key": "pixelseal",
               "name": "PixelSeal",
-              "matched_bits": 29,
+              "matched_bits": 27,
               "total_bits": 32,
               "verified": false,
               "detected": true,
-              "decoded_hex": "e5c28ec7",
+              "decoded_hex": "f2c08df1",
               "known_payload": false
             },
             {
               "key": "videoseal",
               "name": "VideoSeal",
+              "matched_bits": 26,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "1b44a9f7",
+              "known_payload": false
+            },
+            {
+              "key": "dwtdctsvd",
+              "name": "DWT-DCT-SVD",
+              "matched_bits": 21,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "22f7c5fd",
+              "known_payload": true
+            },
+            {
+              "key": "rivagan",
+              "name": "RivaGAN",
+              "matched_bits": 23,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "7065c3df",
+              "known_payload": true
+            }
+          ]
+        },
+        {
+          "key": "pip_overlay_crf28",
+          "label": "PiP Overlay",
+          "desc": "70% picture-in-picture inset + 2 overlays",
+          "video": "assets/videos/editorial_compute_pip_overlay_crf28.mp4",
+          "psnr": 4.7,
+          "payload_hex": "724489f5",
+          "scores": [
+            {
+              "key": "unified",
+              "name": "RenderMark",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "724489f5",
+              "known_payload": false
+            },
+            {
+              "key": "legacy",
+              "name": "RM-Global",
+              "matched_bits": 16,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "50aa7b5d",
+              "known_payload": false
+            },
+            {
+              "key": "trustmark_q",
+              "name": "TrustMark-Q",
+              "matched_bits": 18,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "c45e2c55",
+              "known_payload": false
+            },
+            {
+              "key": "pixelseal",
+              "name": "PixelSeal",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "724489f5",
+              "known_payload": false
+            },
+            {
+              "key": "videoseal",
+              "name": "VideoSeal",
+              "matched_bits": 20,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "c8c7b9b1",
+              "known_payload": false
+            },
+            {
+              "key": "dwtdctsvd",
+              "name": "DWT-DCT-SVD",
+              "matched_bits": 14,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "2df7c5fa",
+              "known_payload": true
+            },
+            {
+              "key": "rivagan",
+              "name": "RivaGAN",
               "matched_bits": 21,
               "total_bits": 32,
               "verified": false,
               "detected": false,
-              "decoded_hex": "898aa3b3",
+              "decoded_hex": "6465c5d6",
+              "known_payload": true
+            }
+          ]
+        },
+        {
+          "key": "hevc_crf30",
+          "label": "HEVC CRF 30",
+          "desc": "Aggressive H.265 / HEVC CRF 30 compression",
+          "video": "assets/videos/editorial_compute_hevc_crf30.mp4",
+          "psnr": 38.04,
+          "payload_hex": "724489f5",
+          "scores": [
+            {
+              "key": "unified",
+              "name": "RenderMark",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "724489f5",
+              "known_payload": false
+            },
+            {
+              "key": "legacy",
+              "name": "RM-Global",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "724489f5",
+              "known_payload": false
+            },
+            {
+              "key": "trustmark_q",
+              "name": "TrustMark-Q",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "724489f5",
+              "known_payload": false
+            },
+            {
+              "key": "pixelseal",
+              "name": "PixelSeal",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "724489f5",
+              "known_payload": false
+            },
+            {
+              "key": "videoseal",
+              "name": "VideoSeal",
+              "matched_bits": 23,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "5d5089a5",
+              "known_payload": false
+            },
+            {
+              "key": "dwtdctsvd",
+              "name": "DWT-DCT-SVD",
+              "matched_bits": 17,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "2ff7c5ff",
+              "known_payload": true
+            },
+            {
+              "key": "rivagan",
+              "name": "RivaGAN",
+              "matched_bits": 26,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "7065c3f5",
+              "known_payload": true
+            }
+          ]
+        },
+        {
+          "key": "crf28",
+          "label": "H.264 CRF 28",
+          "desc": "Heavy H.264 CRF 28 platform transcode",
+          "video": "assets/videos/editorial_compute_crf28.mp4",
+          "psnr": 37.65,
+          "payload_hex": "724489f5",
+          "scores": [
+            {
+              "key": "unified",
+              "name": "RenderMark",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "724489f5",
+              "known_payload": false
+            },
+            {
+              "key": "legacy",
+              "name": "RM-Global",
+              "matched_bits": 16,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "50aa7b5d",
+              "known_payload": false
+            },
+            {
+              "key": "trustmark_q",
+              "name": "TrustMark-Q",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "724489f5",
+              "known_payload": false
+            },
+            {
+              "key": "pixelseal",
+              "name": "PixelSeal",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "724489f5",
+              "known_payload": false
+            },
+            {
+              "key": "videoseal",
+              "name": "VideoSeal",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "724489f5",
               "known_payload": false
             },
             {
@@ -315,28 +635,36 @@ window.RENDERMARK_DATA = {
               "total_bits": 32,
               "verified": false,
               "detected": true,
-              "decoded_hex": "b4c20687",
+              "decoded_hex": "72e7c9f5",
               "known_payload": true
             },
             {
               "key": "rivagan",
               "name": "RivaGAN",
-              "matched_bits": 17,
+              "matched_bits": 29,
               "total_bits": 32,
               "verified": false,
-              "detected": false,
-              "decoded_hex": "3f6fd145",
+              "detected": true,
+              "decoded_hex": "704483f5",
               "known_payload": true
             }
           ]
-        },
+        }
+      ]
+    },
+    "skyrun_3d": {
+      "id": "skyrun_3d",
+      "scene": "frontier/demo2_xiaoke_skyrun",
+      "title": "3D Gameplay \u00b7 Xiaoke Sky Run",
+      "engine": "Blender 3D / EEVEE",
+      "attacks": [
         {
-          "key": "vae_regen_n01_crf28",
-          "label": "SD-VAE Regen (\u03c3=0.1)",
-          "desc": "Latent diffusion autoencoder + noise",
-          "video": "assets/videos/bright_html_vae_regen_n01_crf28.mp4",
-          "psnr": 32.15,
-          "payload_hex": "a5ca86c7",
+          "key": "compressai_q3_crf28",
+          "label": "CompressAI Neural Q3",
+          "desc": "Learned hyperprior neural compression",
+          "video": "assets/videos/skyrun_3d_compressai_q3_crf28.mp4",
+          "psnr": 33.87,
+          "payload_hex": "fc68031b",
           "scores": [
             {
               "key": "unified",
@@ -345,7 +673,7 @@ window.RENDERMARK_DATA = {
               "total_bits": 32,
               "verified": true,
               "detected": true,
-              "decoded_hex": "a5ca86c7",
+              "decoded_hex": "fc68031b",
               "known_payload": false
             },
             {
@@ -355,7 +683,7 @@ window.RENDERMARK_DATA = {
               "total_bits": 32,
               "verified": true,
               "detected": true,
-              "decoded_hex": "a5ca86c7",
+              "decoded_hex": "fc68031b",
               "known_payload": false
             },
             {
@@ -365,7 +693,495 @@ window.RENDERMARK_DATA = {
               "total_bits": 32,
               "verified": true,
               "detected": true,
-              "decoded_hex": "a5ca86c7",
+              "decoded_hex": "fc68031b",
+              "known_payload": false
+            },
+            {
+              "key": "pixelseal",
+              "name": "PixelSeal",
+              "matched_bits": 30,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "fc69131b",
+              "known_payload": false
+            },
+            {
+              "key": "videoseal",
+              "name": "VideoSeal",
+              "matched_bits": 30,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "fc68071a",
+              "known_payload": false
+            },
+            {
+              "key": "dwtdctsvd",
+              "name": "DWT-DCT-SVD",
+              "matched_bits": 23,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "34e007fb",
+              "known_payload": true
+            },
+            {
+              "key": "rivagan",
+              "name": "RivaGAN",
+              "matched_bits": 21,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "e841c1fb",
+              "known_payload": true
+            }
+          ]
+        },
+        {
+          "key": "rot180_crf28",
+          "label": "180\u00b0 Rotation",
+          "desc": "Full orientation inversion (no TTA)",
+          "video": "assets/videos/skyrun_3d_rot180_crf28.mp4",
+          "psnr": 35.79,
+          "payload_hex": "fc68031b",
+          "scores": [
+            {
+              "key": "unified",
+              "name": "RenderMark",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "fc68031b",
+              "known_payload": false
+            },
+            {
+              "key": "legacy",
+              "name": "RM-Global",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "fc68031b",
+              "known_payload": false
+            },
+            {
+              "key": "trustmark_q",
+              "name": "TrustMark-Q",
+              "matched_bits": 17,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "b2d9a2a3",
+              "known_payload": false
+            },
+            {
+              "key": "pixelseal",
+              "name": "PixelSeal",
+              "matched_bits": 23,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "b9680941",
+              "known_payload": false
+            },
+            {
+              "key": "videoseal",
+              "name": "VideoSeal",
+              "matched_bits": 21,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "d9484c09",
+              "known_payload": false
+            },
+            {
+              "key": "dwtdctsvd",
+              "name": "DWT-DCT-SVD",
+              "matched_bits": 18,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "4dc01696",
+              "known_payload": true
+            },
+            {
+              "key": "rivagan",
+              "name": "RivaGAN",
+              "matched_bits": 17,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "6401e1eb",
+              "known_payload": true
+            }
+          ]
+        },
+        {
+          "key": "hqdn3d_spatial_crf28",
+          "label": "Spatial HQDN3D",
+          "desc": "Strong spatial low-pass denoising",
+          "video": "assets/videos/skyrun_3d_hqdn3d_spatial_crf28.mp4",
+          "psnr": 34.73,
+          "payload_hex": "fc68031b",
+          "scores": [
+            {
+              "key": "unified",
+              "name": "RenderMark",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "fc68031b",
+              "known_payload": false
+            },
+            {
+              "key": "legacy",
+              "name": "RM-Global",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "fc68031b",
+              "known_payload": false
+            },
+            {
+              "key": "trustmark_q",
+              "name": "TrustMark-Q",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "fc68031b",
+              "known_payload": false
+            },
+            {
+              "key": "pixelseal",
+              "name": "PixelSeal",
+              "matched_bits": 27,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "3c62071b",
+              "known_payload": false
+            },
+            {
+              "key": "videoseal",
+              "name": "VideoSeal",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "fc68031b",
+              "known_payload": false
+            },
+            {
+              "key": "dwtdctsvd",
+              "name": "DWT-DCT-SVD",
+              "matched_bits": 25,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "58e0079b",
+              "known_payload": true
+            },
+            {
+              "key": "rivagan",
+              "name": "RivaGAN",
+              "matched_bits": 26,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "ec4903fb",
+              "known_payload": true
+            }
+          ]
+        },
+        {
+          "key": "pip_overlay_crf28",
+          "label": "PiP Overlay",
+          "desc": "70% picture-in-picture inset + 2 overlays",
+          "video": "assets/videos/skyrun_3d_pip_overlay_crf28.mp4",
+          "psnr": 8.39,
+          "payload_hex": "fc68031b",
+          "scores": [
+            {
+              "key": "unified",
+              "name": "RenderMark",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "fc68031b",
+              "known_payload": false
+            },
+            {
+              "key": "legacy",
+              "name": "RM-Global",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "fc68031b",
+              "known_payload": false
+            },
+            {
+              "key": "trustmark_q",
+              "name": "TrustMark-Q",
+              "matched_bits": 12,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "8857f8fb",
+              "known_payload": false
+            },
+            {
+              "key": "pixelseal",
+              "name": "PixelSeal",
+              "matched_bits": 29,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "bc6a039b",
+              "known_payload": false
+            },
+            {
+              "key": "videoseal",
+              "name": "VideoSeal",
+              "matched_bits": 27,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "fce9110b",
+              "known_payload": false
+            },
+            {
+              "key": "dwtdctsvd",
+              "name": "DWT-DCT-SVD",
+              "matched_bits": 15,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "4ae7e7fb",
+              "known_payload": true
+            },
+            {
+              "key": "rivagan",
+              "name": "RivaGAN",
+              "matched_bits": 24,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "ec44c37b",
+              "known_payload": true
+            }
+          ]
+        },
+        {
+          "key": "hevc_crf30",
+          "label": "HEVC CRF 30",
+          "desc": "Aggressive H.265 / HEVC compression",
+          "video": "assets/videos/skyrun_3d_hevc_crf30.mp4",
+          "psnr": 35.54,
+          "payload_hex": "fc68031b",
+          "scores": [
+            {
+              "key": "unified",
+              "name": "RenderMark",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "fc68031b",
+              "known_payload": false
+            },
+            {
+              "key": "legacy",
+              "name": "RM-Global",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "fc68031b",
+              "known_payload": false
+            },
+            {
+              "key": "trustmark_q",
+              "name": "TrustMark-Q",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "fc68031b",
+              "known_payload": false
+            },
+            {
+              "key": "pixelseal",
+              "name": "PixelSeal",
+              "matched_bits": 23,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "7a782d5b",
+              "known_payload": false
+            },
+            {
+              "key": "videoseal",
+              "name": "VideoSeal",
+              "matched_bits": 26,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "f4a8211a",
+              "known_payload": false
+            },
+            {
+              "key": "dwtdctsvd",
+              "name": "DWT-DCT-SVD",
+              "matched_bits": 21,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "4ae007fb",
+              "known_payload": true
+            },
+            {
+              "key": "rivagan",
+              "name": "RivaGAN",
+              "matched_bits": 28,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "fc4903db",
+              "known_payload": true
+            }
+          ]
+        },
+        {
+          "key": "crf28",
+          "label": "H.264 CRF 28",
+          "desc": "Heavy H.264 platform transcode",
+          "video": "assets/videos/skyrun_3d_crf28.mp4",
+          "psnr": 35.78,
+          "payload_hex": "fc68031b",
+          "scores": [
+            {
+              "key": "unified",
+              "name": "RenderMark",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "fc68031b",
+              "known_payload": false
+            },
+            {
+              "key": "legacy",
+              "name": "RM-Global",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "fc68031b",
+              "known_payload": false
+            },
+            {
+              "key": "trustmark_q",
+              "name": "TrustMark-Q",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "fc68031b",
+              "known_payload": false
+            },
+            {
+              "key": "pixelseal",
+              "name": "PixelSeal",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "fc68031b",
+              "known_payload": false
+            },
+            {
+              "key": "videoseal",
+              "name": "VideoSeal",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "fc68031b",
+              "known_payload": false
+            },
+            {
+              "key": "dwtdctsvd",
+              "name": "DWT-DCT-SVD",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "fc68031b",
+              "known_payload": true
+            },
+            {
+              "key": "rivagan",
+              "name": "RivaGAN",
+              "matched_bits": 31,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "fc68035b",
+              "known_payload": true
+            }
+          ]
+        }
+      ]
+    },
+    "gradient_flow": {
+      "id": "gradient_flow",
+      "scene": "frontier/gemini_05_manim_gradient_flow",
+      "title": "Manim Calculus \u00b7 Gradient Flow",
+      "engine": "Manim / Cairo",
+      "attacks": [
+        {
+          "key": "compressai_q3_crf28",
+          "label": "CompressAI Neural Q3",
+          "desc": "Learned hyperprior neural compression",
+          "video": "assets/videos/gradient_flow_compressai_q3_crf28.mp4",
+          "psnr": 32.05,
+          "payload_hex": "767aae34",
+          "scores": [
+            {
+              "key": "unified",
+              "name": "RenderMark",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "767aae34",
+              "known_payload": false
+            },
+            {
+              "key": "legacy",
+              "name": "RM-Global",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "767aae34",
+              "known_payload": false
+            },
+            {
+              "key": "trustmark_q",
+              "name": "TrustMark-Q",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "767aae34",
               "known_payload": false
             },
             {
@@ -375,37 +1191,37 @@ window.RENDERMARK_DATA = {
               "total_bits": 32,
               "verified": false,
               "detected": true,
-              "decoded_hex": "a5c286c7",
+              "decoded_hex": "766aae34",
               "known_payload": false
             },
             {
               "key": "videoseal",
               "name": "VideoSeal",
-              "matched_bits": 26,
+              "matched_bits": 32,
               "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "204b86c5",
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "767aae34",
               "known_payload": false
             },
             {
               "key": "dwtdctsvd",
               "name": "DWT-DCT-SVD",
-              "matched_bits": 25,
+              "matched_bits": 23,
               "total_bits": 32,
               "verified": false,
               "detected": true,
-              "decoded_hex": "f4c20667",
+              "decoded_hex": "734e8e21",
               "known_payload": true
             },
             {
               "key": "rivagan",
               "name": "RivaGAN",
-              "matched_bits": 15,
+              "matched_bits": 21,
               "total_bits": 32,
               "verified": false,
               "detected": false,
-              "decoded_hex": "2f2fd9ca",
+              "decoded_hex": "96f82531",
               "known_payload": true
             }
           ]
@@ -414,9 +1230,9 @@ window.RENDERMARK_DATA = {
           "key": "rot180_crf28",
           "label": "180\u00b0 Rotation",
           "desc": "Full orientation inversion (no TTA)",
-          "video": "assets/videos/bright_html_rot180_crf28.mp4",
-          "psnr": 12.73,
-          "payload_hex": "a5ca86c7",
+          "video": "assets/videos/gradient_flow_rot180_crf28.mp4",
+          "psnr": 35.39,
+          "payload_hex": "767aae34",
           "scores": [
             {
               "key": "unified",
@@ -425,7 +1241,7 @@ window.RENDERMARK_DATA = {
               "total_bits": 32,
               "verified": true,
               "detected": true,
-              "decoded_hex": "a5ca86c7",
+              "decoded_hex": "767aae34",
               "known_payload": false
             },
             {
@@ -435,57 +1251,57 @@ window.RENDERMARK_DATA = {
               "total_bits": 32,
               "verified": true,
               "detected": true,
-              "decoded_hex": "a5ca86c7",
+              "decoded_hex": "767aae34",
               "known_payload": false
             },
             {
               "key": "trustmark_q",
               "name": "TrustMark-Q",
-              "matched_bits": 15,
+              "matched_bits": 12,
               "total_bits": 32,
               "verified": false,
               "detected": false,
-              "decoded_hex": "440f4b5b",
+              "decoded_hex": "2bc018de",
               "known_payload": false
             },
             {
               "key": "pixelseal",
               "name": "PixelSeal",
-              "matched_bits": 16,
+              "matched_bits": 12,
               "total_bits": 32,
               "verified": false,
               "detected": false,
-              "decoded_hex": "500c9475",
+              "decoded_hex": "792fc0db",
               "known_payload": false
             },
             {
               "key": "videoseal",
               "name": "VideoSeal",
-              "matched_bits": 12,
+              "matched_bits": 32,
               "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "b9f67578",
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "767aae34",
               "known_payload": false
             },
             {
               "key": "dwtdctsvd",
               "name": "DWT-DCT-SVD",
-              "matched_bits": 22,
+              "matched_bits": 16,
               "total_bits": 32,
               "verified": false,
               "detected": false,
-              "decoded_hex": "89c316f3",
+              "decoded_hex": "dbb2bd81",
               "known_payload": true
             },
             {
               "key": "rivagan",
               "name": "RivaGAN",
-              "matched_bits": 13,
+              "matched_bits": 20,
               "total_bits": 32,
               "verified": false,
               "detected": false,
-              "decoded_hex": "ae3f59e2",
+              "decoded_hex": "b7ff6d31",
               "known_payload": true
             }
           ]
@@ -494,9 +1310,9 @@ window.RENDERMARK_DATA = {
           "key": "hqdn3d_spatial_crf28",
           "label": "Spatial HQDN3D",
           "desc": "Strong spatial low-pass denoising",
-          "video": "assets/videos/bright_html_hqdn3d_spatial_crf28.mp4",
-          "psnr": 35.4,
-          "payload_hex": "a5ca86c7",
+          "video": "assets/videos/gradient_flow_hqdn3d_spatial_crf28.mp4",
+          "psnr": 35.15,
+          "payload_hex": "767aae34",
           "scores": [
             {
               "key": "unified",
@@ -505,7 +1321,7 @@ window.RENDERMARK_DATA = {
               "total_bits": 32,
               "verified": true,
               "detected": true,
-              "decoded_hex": "a5ca86c7",
+              "decoded_hex": "767aae34",
               "known_payload": false
             },
             {
@@ -515,7 +1331,7 @@ window.RENDERMARK_DATA = {
               "total_bits": 32,
               "verified": true,
               "detected": true,
-              "decoded_hex": "a5ca86c7",
+              "decoded_hex": "767aae34",
               "known_payload": false
             },
             {
@@ -525,515 +1341,27 @@ window.RENDERMARK_DATA = {
               "total_bits": 32,
               "verified": true,
               "detected": true,
-              "decoded_hex": "a5ca86c7",
+              "decoded_hex": "767aae34",
               "known_payload": false
             },
             {
               "key": "pixelseal",
               "name": "PixelSeal",
-              "matched_bits": 26,
-              "total_bits": 32,
-              "verified": false,
-              "detected": true,
-              "decoded_hex": "8dc804c6",
-              "known_payload": false
-            },
-            {
-              "key": "videoseal",
-              "name": "VideoSeal",
-              "matched_bits": 24,
-              "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "894aa2d6",
-              "known_payload": false
-            },
-            {
-              "key": "dwtdctsvd",
-              "name": "DWT-DCT-SVD",
-              "matched_bits": 26,
-              "total_bits": 32,
-              "verified": false,
-              "detected": true,
-              "decoded_hex": "b4c20667",
-              "known_payload": true
-            },
-            {
-              "key": "rivagan",
-              "name": "RivaGAN",
-              "matched_bits": 22,
-              "total_bits": 32,
-              "verified": false,
-              "detected": true,
-              "decoded_hex": "276bc1c6",
-              "known_payload": true
-            }
-          ]
-        },
-        {
-          "key": "pip_overlay_crf28",
-          "label": "PiP Overlay",
-          "desc": "70% picture-in-picture inset + 2 overlays",
-          "video": "assets/videos/bright_html_pip_overlay_crf28.mp4",
-          "psnr": 5.05,
-          "payload_hex": "a5ca86c7",
-          "scores": [
-            {
-              "key": "unified",
-              "name": "RenderMark",
-              "matched_bits": 32,
-              "total_bits": 32,
-              "verified": true,
-              "detected": true,
-              "decoded_hex": "a5ca86c7",
-              "known_payload": false
-            },
-            {
-              "key": "legacy",
-              "name": "RM-Global",
-              "matched_bits": 32,
-              "total_bits": 32,
-              "verified": true,
-              "detected": true,
-              "decoded_hex": "a5ca86c7",
-              "known_payload": false
-            },
-            {
-              "key": "trustmark_q",
-              "name": "TrustMark-Q",
-              "matched_bits": 16,
-              "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "9948ffb2",
-              "known_payload": false
-            },
-            {
-              "key": "pixelseal",
-              "name": "PixelSeal",
-              "matched_bits": 32,
-              "total_bits": 32,
-              "verified": true,
-              "detected": true,
-              "decoded_hex": "a5ca86c7",
-              "known_payload": false
-            },
-            {
-              "key": "videoseal",
-              "name": "VideoSeal",
-              "matched_bits": 15,
-              "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "f33fd672",
-              "known_payload": false
-            },
-            {
-              "key": "dwtdctsvd",
-              "name": "DWT-DCT-SVD",
-              "matched_bits": 19,
-              "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "74c20678",
-              "known_payload": true
-            },
-            {
-              "key": "rivagan",
-              "name": "RivaGAN",
-              "matched_bits": 25,
-              "total_bits": 32,
-              "verified": false,
-              "detected": true,
-              "decoded_hex": "2daa83cf",
-              "known_payload": true
-            }
-          ]
-        }
-      ]
-    },
-    "black_manim": {
-      "id": "black_manim",
-      "scene": "black_pythagorean_proof",
-      "title": "Black Manim \u00b7 Pythagorean Proof",
-      "engine": "Manim / Cairo",
-      "attacks": [
-        {
-          "key": "realesrgan_wash_crf28",
-          "label": "Real-ESRGAN Wash",
-          "desc": "4\u00d7 blind AI super-resolution + downscale",
-          "video": "assets/videos/black_manim_realesrgan_wash_crf28.mp4",
-          "psnr": 30.97,
-          "payload_hex": "fd39595f",
-          "scores": [
-            {
-              "key": "unified",
-              "name": "RenderMark",
-              "matched_bits": 32,
-              "total_bits": 32,
-              "verified": true,
-              "detected": true,
-              "decoded_hex": "fd39595f",
-              "known_payload": false
-            },
-            {
-              "key": "legacy",
-              "name": "RM-Global",
-              "matched_bits": 32,
-              "total_bits": 32,
-              "verified": true,
-              "detected": true,
-              "decoded_hex": "fd39595f",
-              "known_payload": false
-            },
-            {
-              "key": "trustmark_q",
-              "name": "TrustMark-Q",
-              "matched_bits": 20,
-              "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "3e1f155a",
-              "known_payload": false
-            },
-            {
-              "key": "pixelseal",
-              "name": "PixelSeal",
-              "matched_bits": 13,
-              "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "8bf6a17c",
-              "known_payload": false
-            },
-            {
-              "key": "videoseal",
-              "name": "VideoSeal",
-              "matched_bits": 10,
-              "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "4693a238",
-              "known_payload": false
-            },
-            {
-              "key": "dwtdctsvd",
-              "name": "DWT-DCT-SVD",
-              "matched_bits": 12,
-              "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "74c20678",
-              "known_payload": true
-            },
-            {
-              "key": "rivagan",
-              "name": "RivaGAN",
-              "matched_bits": 12,
-              "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "78c0a67c",
-              "known_payload": true
-            }
-          ]
-        },
-        {
-          "key": "compressai_q3_crf28",
-          "label": "CompressAI Neural Q3",
-          "desc": "Learned hyperprior neural compression",
-          "video": "assets/videos/black_manim_compressai_q3_crf28.mp4",
-          "psnr": 35.4,
-          "payload_hex": "fd39595f",
-          "scores": [
-            {
-              "key": "unified",
-              "name": "RenderMark",
-              "matched_bits": 32,
-              "total_bits": 32,
-              "verified": true,
-              "detected": true,
-              "decoded_hex": "fd39595f",
-              "known_payload": false
-            },
-            {
-              "key": "legacy",
-              "name": "RM-Global",
-              "matched_bits": 32,
-              "total_bits": 32,
-              "verified": true,
-              "detected": true,
-              "decoded_hex": "fd39595f",
-              "known_payload": false
-            },
-            {
-              "key": "trustmark_q",
-              "name": "TrustMark-Q",
-              "matched_bits": 30,
-              "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "fd397d5f",
-              "known_payload": false
-            },
-            {
-              "key": "pixelseal",
-              "name": "PixelSeal",
-              "matched_bits": 32,
-              "total_bits": 32,
-              "verified": true,
-              "detected": true,
-              "decoded_hex": "fd39595f",
-              "known_payload": false
-            },
-            {
-              "key": "videoseal",
-              "name": "VideoSeal",
-              "matched_bits": 26,
-              "total_bits": 32,
-              "verified": false,
-              "detected": true,
-              "decoded_hex": "dc295cdf",
-              "known_payload": false
-            },
-            {
-              "key": "dwtdctsvd",
-              "name": "DWT-DCT-SVD",
-              "matched_bits": 20,
-              "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "74320978",
-              "known_payload": true
-            },
-            {
-              "key": "rivagan",
-              "name": "RivaGAN",
-              "matched_bits": 12,
-              "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "5cc0a67c",
-              "known_payload": true
-            }
-          ]
-        },
-        {
-          "key": "vae_regen_n01_crf28",
-          "label": "SD-VAE Regen (\u03c3=0.1)",
-          "desc": "Latent diffusion autoencoder + noise",
-          "video": "assets/videos/black_manim_vae_regen_n01_crf28.mp4",
-          "psnr": 33.61,
-          "payload_hex": "fd39595f",
-          "scores": [
-            {
-              "key": "unified",
-              "name": "RenderMark",
-              "matched_bits": 32,
-              "total_bits": 32,
-              "verified": true,
-              "detected": true,
-              "decoded_hex": "fd39595f",
-              "known_payload": false
-            },
-            {
-              "key": "legacy",
-              "name": "RM-Global",
-              "matched_bits": 32,
-              "total_bits": 32,
-              "verified": true,
-              "detected": true,
-              "decoded_hex": "fd39595f",
-              "known_payload": false
-            },
-            {
-              "key": "trustmark_q",
-              "name": "TrustMark-Q",
-              "matched_bits": 32,
-              "total_bits": 32,
-              "verified": true,
-              "detected": true,
-              "decoded_hex": "fd39595f",
-              "known_payload": false
-            },
-            {
-              "key": "pixelseal",
-              "name": "PixelSeal",
-              "matched_bits": 32,
-              "total_bits": 32,
-              "verified": true,
-              "detected": true,
-              "decoded_hex": "fd39595f",
-              "known_payload": false
-            },
-            {
-              "key": "videoseal",
-              "name": "VideoSeal",
-              "matched_bits": 32,
-              "total_bits": 32,
-              "verified": true,
-              "detected": true,
-              "decoded_hex": "fd39595f",
-              "known_payload": false
-            },
-            {
-              "key": "dwtdctsvd",
-              "name": "DWT-DCT-SVD",
               "matched_bits": 30,
               "total_bits": 32,
               "verified": false,
               "detected": true,
-              "decoded_hex": "fd3b195f",
-              "known_payload": true
-            },
-            {
-              "key": "rivagan",
-              "name": "RivaGAN",
-              "matched_bits": 15,
-              "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "7941a67c",
-              "known_payload": true
-            }
-          ]
-        },
-        {
-          "key": "rot180_crf28",
-          "label": "180\u00b0 Rotation",
-          "desc": "Full orientation inversion (no TTA)",
-          "video": "assets/videos/black_manim_rot180_crf28.mp4",
-          "psnr": 11.83,
-          "payload_hex": "fd39595f",
-          "scores": [
-            {
-              "key": "unified",
-              "name": "RenderMark",
-              "matched_bits": 32,
-              "total_bits": 32,
-              "verified": true,
-              "detected": true,
-              "decoded_hex": "fd39595f",
-              "known_payload": false
-            },
-            {
-              "key": "legacy",
-              "name": "RM-Global",
-              "matched_bits": 32,
-              "total_bits": 32,
-              "verified": true,
-              "detected": true,
-              "decoded_hex": "fd39595f",
-              "known_payload": false
-            },
-            {
-              "key": "trustmark_q",
-              "name": "TrustMark-Q",
-              "matched_bits": 16,
-              "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "924a5133",
-              "known_payload": false
-            },
-            {
-              "key": "pixelseal",
-              "name": "PixelSeal",
-              "matched_bits": 22,
-              "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "6d9d4b4c",
+              "decoded_hex": "765a2e34",
               "known_payload": false
             },
             {
               "key": "videoseal",
               "name": "VideoSeal",
-              "matched_bits": 32,
-              "total_bits": 32,
-              "verified": true,
-              "detected": true,
-              "decoded_hex": "fd39595f",
-              "known_payload": false
-            },
-            {
-              "key": "dwtdctsvd",
-              "name": "DWT-DCT-SVD",
-              "matched_bits": 20,
-              "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "9038d9e9",
-              "known_payload": true
-            },
-            {
-              "key": "rivagan",
-              "name": "RivaGAN",
-              "matched_bits": 13,
-              "total_bits": 32,
-              "verified": false,
-              "detected": false,
-              "decoded_hex": "555406f8",
-              "known_payload": true
-            }
-          ]
-        },
-        {
-          "key": "hqdn3d_spatial_crf28",
-          "label": "Spatial HQDN3D",
-          "desc": "Strong spatial low-pass denoising",
-          "video": "assets/videos/black_manim_hqdn3d_spatial_crf28.mp4",
-          "psnr": 38.67,
-          "payload_hex": "fd39595f",
-          "scores": [
-            {
-              "key": "unified",
-              "name": "RenderMark",
-              "matched_bits": 32,
-              "total_bits": 32,
-              "verified": true,
-              "detected": true,
-              "decoded_hex": "fd39595f",
-              "known_payload": false
-            },
-            {
-              "key": "legacy",
-              "name": "RM-Global",
-              "matched_bits": 32,
-              "total_bits": 32,
-              "verified": true,
-              "detected": true,
-              "decoded_hex": "fd39595f",
-              "known_payload": false
-            },
-            {
-              "key": "trustmark_q",
-              "name": "TrustMark-Q",
               "matched_bits": 29,
               "total_bits": 32,
               "verified": false,
               "detected": true,
-              "decoded_hex": "fc3b5d5f",
-              "known_payload": false
-            },
-            {
-              "key": "pixelseal",
-              "name": "PixelSeal",
-              "matched_bits": 32,
-              "total_bits": 32,
-              "verified": true,
-              "detected": true,
-              "decoded_hex": "fd39595f",
-              "known_payload": false
-            },
-            {
-              "key": "videoseal",
-              "name": "VideoSeal",
-              "matched_bits": 28,
-              "total_bits": 32,
-              "verified": false,
-              "detected": true,
-              "decoded_hex": "ff2b515f",
+              "decoded_hex": "767ae734",
               "known_payload": false
             },
             {
@@ -1043,17 +1371,17 @@ window.RENDERMARK_DATA = {
               "total_bits": 32,
               "verified": false,
               "detected": true,
-              "decoded_hex": "b93df94f",
+              "decoded_hex": "737eae21",
               "known_payload": true
             },
             {
               "key": "rivagan",
               "name": "RivaGAN",
-              "matched_bits": 14,
+              "matched_bits": 25,
               "total_bits": 32,
               "verified": false,
-              "detected": false,
-              "decoded_hex": "7c40a67c",
+              "detected": true,
+              "decoded_hex": "b7f8af35",
               "known_payload": true
             }
           ]
@@ -1062,9 +1390,9 @@ window.RENDERMARK_DATA = {
           "key": "pip_overlay_crf28",
           "label": "PiP Overlay",
           "desc": "70% picture-in-picture inset + 2 overlays",
-          "video": "assets/videos/black_manim_pip_overlay_crf28.mp4",
-          "psnr": 12.65,
-          "payload_hex": "fd39595f",
+          "video": "assets/videos/gradient_flow_pip_overlay_crf28.mp4",
+          "psnr": 14.58,
+          "payload_hex": "767aae34",
           "scores": [
             {
               "key": "unified",
@@ -1073,27 +1401,107 @@ window.RENDERMARK_DATA = {
               "total_bits": 32,
               "verified": true,
               "detected": true,
-              "decoded_hex": "fd39595f",
+              "decoded_hex": "767aae34",
               "known_payload": false
             },
             {
               "key": "legacy",
               "name": "RM-Global",
-              "matched_bits": 14,
+              "matched_bits": 32,
               "total_bits": 32,
-              "verified": false,
+              "verified": true,
               "detected": true,
-              "decoded_hex": "15756602",
+              "decoded_hex": "767aae34",
               "known_payload": false
             },
             {
               "key": "trustmark_q",
               "name": "TrustMark-Q",
-              "matched_bits": 17,
+              "matched_bits": 14,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "f02703f3",
+              "known_payload": false
+            },
+            {
+              "key": "pixelseal",
+              "name": "PixelSeal",
+              "matched_bits": 31,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "766aae34",
+              "known_payload": false
+            },
+            {
+              "key": "videoseal",
+              "name": "VideoSeal",
+              "matched_bits": 21,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "4afa003c",
+              "known_payload": false
+            },
+            {
+              "key": "dwtdctsvd",
+              "name": "DWT-DCT-SVD",
+              "matched_bits": 18,
               "total_bits": 32,
               "verified": false,
               "detected": false,
-              "decoded_hex": "1d48568b",
+              "decoded_hex": "734e9121",
+              "known_payload": true
+            },
+            {
+              "key": "rivagan",
+              "name": "RivaGAN",
+              "matched_bits": 24,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "777ae5a5",
+              "known_payload": true
+            }
+          ]
+        },
+        {
+          "key": "hevc_crf30",
+          "label": "HEVC CRF 30",
+          "desc": "Aggressive H.265 / HEVC CRF 30 compression",
+          "video": "assets/videos/gradient_flow_hevc_crf30.mp4",
+          "psnr": 35.47,
+          "payload_hex": "767aae34",
+          "scores": [
+            {
+              "key": "unified",
+              "name": "RenderMark",
+              "matched_bits": 19,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "fc2e23a5",
+              "known_payload": false
+            },
+            {
+              "key": "legacy",
+              "name": "RM-Global",
+              "matched_bits": 9,
+              "total_bits": 32,
+              "verified": false,
+              "detected": false,
+              "decoded_hex": "a0c100db",
+              "known_payload": false
+            },
+            {
+              "key": "trustmark_q",
+              "name": "TrustMark-Q",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "767aae34",
               "known_payload": false
             },
             {
@@ -1103,37 +1511,117 @@ window.RENDERMARK_DATA = {
               "total_bits": 32,
               "verified": true,
               "detected": true,
-              "decoded_hex": "fd39595f",
+              "decoded_hex": "767aae34",
               "known_payload": false
             },
             {
               "key": "videoseal",
               "name": "VideoSeal",
-              "matched_bits": 14,
+              "matched_bits": 31,
               "total_bits": 32,
               "verified": false,
-              "detected": false,
-              "decoded_hex": "42744984",
+              "detected": true,
+              "decoded_hex": "767aae35",
               "known_payload": false
             },
             {
               "key": "dwtdctsvd",
               "name": "DWT-DCT-SVD",
-              "matched_bits": 12,
+              "matched_bits": 24,
               "total_bits": 32,
               "verified": false,
-              "detected": false,
-              "decoded_hex": "74c20678",
+              "detected": true,
+              "decoded_hex": "735e8e21",
               "known_payload": true
             },
             {
               "key": "rivagan",
               "name": "RivaGAN",
-              "matched_bits": 13,
+              "matched_bits": 28,
               "total_bits": 32,
               "verified": false,
-              "detected": false,
-              "decoded_hex": "d140a6dc",
+              "detected": true,
+              "decoded_hex": "777aafbc",
+              "known_payload": true
+            }
+          ]
+        },
+        {
+          "key": "crf28",
+          "label": "H.264 CRF 28",
+          "desc": "Heavy H.264 CRF 28 platform transcode",
+          "video": "assets/videos/gradient_flow_crf28.mp4",
+          "psnr": 35.4,
+          "payload_hex": "767aae34",
+          "scores": [
+            {
+              "key": "unified",
+              "name": "RenderMark",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "767aae34",
+              "known_payload": false
+            },
+            {
+              "key": "legacy",
+              "name": "RM-Global",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "767aae34",
+              "known_payload": false
+            },
+            {
+              "key": "trustmark_q",
+              "name": "TrustMark-Q",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "767aae34",
+              "known_payload": false
+            },
+            {
+              "key": "pixelseal",
+              "name": "PixelSeal",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "767aae34",
+              "known_payload": false
+            },
+            {
+              "key": "videoseal",
+              "name": "VideoSeal",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "767aae34",
+              "known_payload": false
+            },
+            {
+              "key": "dwtdctsvd",
+              "name": "DWT-DCT-SVD",
+              "matched_bits": 32,
+              "total_bits": 32,
+              "verified": true,
+              "detected": true,
+              "decoded_hex": "767aae34",
+              "known_payload": true
+            },
+            {
+              "key": "rivagan",
+              "name": "RivaGAN",
+              "matched_bits": 30,
+              "total_bits": 32,
+              "verified": false,
+              "detected": true,
+              "decoded_hex": "777aaf34",
               "known_payload": true
             }
           ]
@@ -3948,5 +4436,55 @@ window.RENDERMARK_DATA = {
     "n": 6,
     "mean_psnr": 33.76,
     "mean_lpips": 0.0296
-  }
+  },
+  "duel_scenes": [
+    {
+      "id": "prism_fourier",
+      "scene": "frontier/gemini_02_prism_fourier",
+      "title": "Prism Optics \u00b7 Fourier Synthesis",
+      "engine": "HTML / SVG / JS",
+      "frame": 120,
+      "route": "object_zero_mean",
+      "metrics": {
+        "unified": {
+          "psnr": 58.37,
+          "flat_var": 0.0,
+          "bg_dtlab": 0.031461,
+          "bg_max_abs": 2
+        }
+      }
+    },
+    {
+      "id": "transformer_route",
+      "scene": "frontier/gemini_03_transformer_routing",
+      "title": "Neural Routing \u00b7 Attention Flow",
+      "engine": "HTML / SVG / JS",
+      "frame": 120,
+      "route": "object_zero_mean",
+      "metrics": {
+        "unified": {
+          "psnr": 49.68,
+          "flat_var": 0.0,
+          "bg_dtlab": 0.234367,
+          "bg_max_abs": 2
+        }
+      }
+    },
+    {
+      "id": "fourier_rose",
+      "scene": "frontier/gemini_04_manim_fourier_rose",
+      "title": "Manim Calculus \u00b7 Fourier Epicycles",
+      "engine": "Manim / Cairo",
+      "frame": 120,
+      "route": "object_zero_mean",
+      "metrics": {
+        "unified": {
+          "psnr": 55.75,
+          "flat_var": 0.0,
+          "bg_dtlab": 0.02203,
+          "bg_max_abs": 3
+        }
+      }
+    }
+  ]
 };

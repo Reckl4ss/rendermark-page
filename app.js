@@ -332,20 +332,26 @@
 
   function initMonumentalOpening() {
     const track = document.getElementById("opening");
+    const sticky = document.getElementById("opening-sticky");
+    const topbar = document.getElementById("topbar");
+    const sanctuaryEl = document.getElementById("sanctuary");
     const titleSharp = document.getElementById("title-sharp");
     const titleBlur = document.getElementById("title-blur");
     const monolithPlane = document.getElementById("monolith-plane");
     const scrollCue = document.getElementById("scroll-cue");
     const hCanvas = document.getElementById("horizon-canvas");
 
-    const glHorizon = createWebGLHorizon(hCanvas);
+    const glHorizon = (typeof window.createV6MuseumOpening === "function" && window.createV6MuseumOpening(hCanvas))
+      || createWebGLHorizon(hCanvas);
     const fallbackCtx = glHorizon ? null : hCanvas.getContext("2d");
 
     let targetP = 0, curP = 0, lastTime = performance.now(), elapsed = 0;
     let userTouchedCurtain = false;
     let onScrollCurtain = null;
+    let onLiveMicroTick = null;
 
     function resizeHorizon() {
+      if (typeof window.createV6MuseumOpening === "function") return;
       // Cap DPR at 1.5 for shader canvas: razor sharp on Retina, 2x less fill-rate -> locked 120fps!
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const w = hCanvas.clientWidth || window.innerWidth;
@@ -439,7 +445,14 @@
 
         if (glHorizon) glHorizon.render(isMobile ? 0.18 : curP, elapsed);
         else drawFallback(isMobile ? 0.18 : curP);
+        if (onLiveMicroTick) onLiveMicroTick(true, isMobile ? 1.0 : curP);
+      } else if (onLiveMicroTick) {
+        onLiveMicroTick(false, curP);
       }
+
+      // Unified dark-obsidian cinema chrome throughout (zero jarring white flash!)
+      if (sticky) sticky.classList.remove("is-museum-light");
+      if (topbar) topbar.classList.remove("on-light");
 
       requestAnimationFrame(tick);
     }
@@ -465,11 +478,54 @@
     const teleBgDtLab = document.getElementById("tele-bgdtlab");
 
     const bgTargets = [[0.45, 0.34], [0.16, 0.24], [0.16, 0.72]];
-    // Start in Split Curtain mode on Dark HTML so the sweeping X-ray reveal looks jaw-dropping!
+    // Default to 4x Dual Loupe: keeps 90% of viewport silky strobe-free RGB while magnifying 4x RGB vs 20x |Δ| inside the lens!
     const state = {
-      sceneIdx: 1, method: "unified", mode: "split",
+      sceneIdx: 1, method: "unified", mode: "loupe",
       nx: DATA.hero_scenes[1].default_loupe[0], ny: DATA.hero_scenes[1].default_loupe[1],
-      splitX: 0.50, dragging: false,
+      splitX: 0.50, dragging: false, playing: true,
+    };
+
+    // Frame-locked single-stacked live video microscope player (top 720p RGB + bottom 720p 20x |Δ|)
+    const microPlayBtn = document.getElementById("micro-play-btn");
+    const microVid = document.createElement("video");
+    microVid.loop = true;
+    microVid.muted = true;
+    microVid.playsInline = true;
+    microVid.preload = "auto";
+    microVid.setAttribute("playsinline", "");
+    microVid.setAttribute("muted", "");
+    let activeVidKey = "";
+    let microVidReadyKey = "";
+    microVid.addEventListener("loadeddata", () => {
+      microVidReadyKey = activeVidKey;
+      if (state.playing) microVid.play().catch(() => {});
+      drawMicroSync(false);
+    });
+    if (microPlayBtn) {
+      microPlayBtn.addEventListener("click", () => {
+        state.playing = !state.playing;
+        microPlayBtn.textContent = state.playing ? T().micro_pause : T().micro_play;
+        if (state.playing) { microVid.play().catch(() => {}); } else { microVid.pause(); }
+        drawMicroSync(false);
+      });
+    }
+    function syncMicroVideo(sc, m) {
+      const k = `${sc.id}::${m}`;
+      if (k === activeVidKey) return;
+      activeVidKey = k;
+      microVidReadyKey = "";
+      microVid.src = `assets/videos/micro_${sc.id}_${m}_stack.mp4`;
+      microVid.load();
+      if (state.playing) microVid.play().catch(() => {});
+    }
+    onLiveMicroTick = (inView, pVal) => {
+      const shouldPlay = inView && pVal > 0.22 && state.playing;
+      if (shouldPlay) {
+        if (microVid.paused && microVid.readyState >= 2) microVid.play().catch(() => {});
+        if (microVidReadyKey === activeVidKey && microVid.readyState >= 2) drawMicroSync(false);
+      } else if (!microVid.paused) {
+        microVid.pause();
+      }
     };
 
     DATA.hero_scenes.forEach((sc, idx) => {
@@ -546,18 +602,33 @@
 
     function drawMicroSync(readPixelDelta) {
       const sc = DATA.hero_scenes[state.sceneIdx], m = state.method;
+      syncMicroVideo(sc, m);
       const cleanSrc = `assets/frames/${sc.id}_clean.png`;
       const markedSrc = `assets/frames/${sc.id}_${m}.png`;
       const resSrc = `assets/frames/${sc.id}_${m}_res20.png`;
       const cleanImg = loadedImgMap.get(cleanSrc);
       const markedImg = loadedImgMap.get(markedSrc);
       const resImg = loadedImgMap.get(resSrc);
-      if (!markedImg || !resImg) return false;
+      const useLive = (microVidReadyKey === `${sc.id}::${m}` && microVid.readyState >= 2 && microVid.videoWidth >= 1280 && microVid.videoHeight >= 1440);
+      if (!useLive && (!markedImg || !resImg)) return false;
 
       const W = 1280, H = 720;
+      const drawRgb = (sx, sy, sw, sh, dx, dy, dw, dh) => {
+        if (useLive) ctx.drawImage(microVid, sx, sy, sw, sh, dx, dy, dw, dh);
+        else ctx.drawImage(markedImg, sx, sy, sw, sh, dx, dy, dw, dh);
+      };
+      const drawRes = (sx, sy, sw, sh, dx, dy, dw, dh) => {
+        if (useLive) ctx.drawImage(microVid, sx, sy + H, sw, sh, dx, dy, dw, dh);
+        else ctx.drawImage(resImg, sx, sy, sw, sh, dx, dy, dw, dh);
+      };
+
       ctx.clearRect(0, 0, W, H);
       const met = sc.metrics[m];
-      badgeTL.textContent = `${METHOD_LABELS[m]} · ${sc.title} · Frame ${sc.frame}`;
+      if (microPlayBtn) microPlayBtn.textContent = state.playing ? T().micro_pause : T().micro_play;
+      const timeTag = useLive
+        ? (state.playing ? `LIVE 30FPS · ${microVid.currentTime.toFixed(1)}s` : `PAUSED · ${microVid.currentTime.toFixed(2)}s`)
+        : `Frame ${sc.frame}`;
+      badgeTL.textContent = `${METHOD_LABELS[m]} · ${sc.title} · ${timeTag}`;
       telePsnr.textContent = `${met.psnr.toFixed(2)} dB`;
       teleFlatVar.textContent = met.flat_var.toFixed(5);
       teleFlatVar.className = "mt-v mono " + (met.flat_var === 0 ? "good" : "bad");
@@ -567,7 +638,7 @@
       const px = Math.round((state.mode === "split" ? state.splitX : state.nx) * (W - 1));
       const py = Math.round(state.ny * (H - 1));
       teleXY.textContent = `${px}, ${py}`;
-      if (readPixelDelta && cleanImg) {
+      if (readPixelDelta && cleanImg && markedImg) {
         const cPix = getPixels(cleanSrc, cleanImg), mPix = getPixels(markedSrc, markedImg);
         if (cPix && mPix) {
           const idx = (py * W + px) * 4;
@@ -579,11 +650,11 @@
         teleDelta.textContent = m === "unified" ? "0.00" : "—";
       }
 
-      if (state.mode === "residual") { ctx.drawImage(resImg, 0, 0, W, H); badgeTR.textContent = T().badge_res; return true; }
+      if (state.mode === "residual") { drawRes(0, 0, W, H, 0, 0, W, H); badgeTR.textContent = T().badge_res; return true; }
       if (state.mode === "split") {
         const sx = Math.round(state.splitX * W);
-        ctx.drawImage(markedImg, 0, 0, W, H);
-        ctx.save(); ctx.beginPath(); ctx.rect(sx, 0, W - sx, H); ctx.clip(); ctx.drawImage(resImg, 0, 0, W, H); ctx.restore();
+        drawRgb(0, 0, W, H, 0, 0, W, H);
+        ctx.save(); ctx.beginPath(); ctx.rect(sx, 0, W - sx, H); ctx.clip(); drawRes(0, 0, W, H, 0, 0, W, H); ctx.restore();
         const beam = ctx.createLinearGradient(sx - 20, 0, sx + 20, 0);
         beam.addColorStop(0, "rgba(76, 232, 214, 0)");
         beam.addColorStop(0.5, "rgba(76, 232, 214, 0.28)");
@@ -597,7 +668,7 @@
         badgeTR.textContent = T().badge_split; return true;
       }
 
-      ctx.drawImage(markedImg, 0, 0, W, H);
+      drawRgb(0, 0, W, H, 0, 0, W, H);
       badgeTR.textContent = T().badge_loupe;
       const cx = state.nx * W, cy = state.ny * H, R = 152, zoom = 4;
       const srcW = (R * 2) / zoom, srcH = (R * 2) / zoom;
@@ -609,9 +680,9 @@
       ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.72)"; ctx.shadowBlur = 24;
       ctx.beginPath(); ctx.arc(lx, ly, R, 0, Math.PI * 2); ctx.fillStyle = "#000"; ctx.fill(); ctx.restore();
       ctx.save(); ctx.beginPath(); ctx.arc(lx, ly, R, Math.PI * 0.5, Math.PI * 1.5); ctx.closePath(); ctx.clip();
-      ctx.imageSmoothingEnabled = false; ctx.drawImage(markedImg, sx0, sy0, srcW, srcH, lx - R, ly - R, R * 2, R * 2); ctx.restore();
+      ctx.imageSmoothingEnabled = false; drawRgb(sx0, sy0, srcW, srcH, lx - R, ly - R, R * 2, R * 2); ctx.restore();
       ctx.save(); ctx.beginPath(); ctx.arc(lx, ly, R, -Math.PI * 0.5, Math.PI * 0.5); ctx.closePath(); ctx.clip();
-      ctx.imageSmoothingEnabled = false; ctx.drawImage(resImg, sx0, sy0, srcW, srcH, lx - R, ly - R, R * 2, R * 2); ctx.restore();
+      ctx.imageSmoothingEnabled = false; drawRes(sx0, sy0, srcW, srcH, lx - R, ly - R, R * 2, R * 2); ctx.restore();
 
       ctx.strokeStyle = "rgba(255,255,255,0.78)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(lx, ly - R); ctx.lineTo(lx, ly + R); ctx.stroke();
       ctx.strokeStyle = m === "unified" ? "#4CE8D6" : "rgba(255,255,255,0.9)"; ctx.lineWidth = 3;
@@ -650,7 +721,7 @@
     const banner = document.getElementById("afc-reveal-banner"), revealText = document.getElementById("afc-reveal-text");
     const scoreEl = document.getElementById("afc-score"), xrayBtn = document.getElementById("afc-xray-toggle"), playBtn = document.getElementById("afc-play-toggle");
 
-    const rounds = DATA.hero_scenes.map((sc) => ({ sc, markedSide: Math.random() < 0.5 ? "A" : "B", guess: null, showXray: false }));
+    const rounds = (DATA.duel_scenes || DATA.hero_scenes).map((sc) => ({ sc, markedSide: Math.random() < 0.5 ? "A" : "B", guess: null, showXray: false }));
     let current = 0, playing = true;
 
     rounds.forEach((r, idx) => {
@@ -827,37 +898,82 @@
       sctx.fillStyle = "rgba(255,255,255,0.08)";
       for (let x = 28; x < W; x += 36) for (let y = 28; y < H; y += 36) sctx.fillRect(x, y, 1.4, 1.4);
 
-      const aB = Math.round(aShift * 28), bB = Math.round(bShift * 28);
-      // Floating Plane A
+      const aB = Math.round(aShift * 26), bB = Math.round(bShift * 26);
+
+      // Sleek Miniature Code-Rendered Card A (Spectral Telemetry Widget · Group A)
       sctx.save();
-      sctx.shadowColor = `rgba(${clamp(56 + aB)}, ${clamp(218 + aB)}, ${clamp(202 + aB)}, 0.36)`;
-      sctx.shadowBlur = 30;
-      roundRect(sctx, 68, 90, 200, 170, 20);
-      const gA = sctx.createLinearGradient(68, 90, 268, 260);
-      gA.addColorStop(0, `rgb(${clamp(66 + aB)}, ${clamp(226 + aB)}, ${clamp(210 + aB)})`);
-      gA.addColorStop(1, `rgb(${clamp(26 + aB)}, ${clamp(136 + aB)}, ${clamp(146 + aB)})`);
+      sctx.shadowColor = `rgba(${clamp(56 + aB)}, ${clamp(228 + aB)}, ${clamp(210 + aB)}, ${aShift > 0 ? 0.38 : 0.16})`;
+      sctx.shadowBlur = 24;
+      roundRect(sctx, 48, 74, 232, 198, 16);
+      const gA = sctx.createLinearGradient(48, 74, 280, 272);
+      gA.addColorStop(0, `rgb(${clamp(16 + Math.round(aB * 0.45))}, ${clamp(34 + Math.round(aB * 0.7))}, ${clamp(42 + Math.round(aB * 0.65))})`);
+      gA.addColorStop(1, `rgb(${clamp(10 + Math.round(aB * 0.3))}, ${clamp(20 + Math.round(aB * 0.5))}, ${clamp(28 + Math.round(aB * 0.5))})`);
       sctx.fillStyle = gA; sctx.fill();
-      sctx.strokeStyle = "rgba(255,255,255,0.34)"; sctx.lineWidth = 1.2; sctx.stroke();
+      sctx.strokeStyle = `rgba(${clamp(76 + aB)}, ${clamp(232 + aB)}, ${clamp(214 + aB)}, ${aShift === 0 ? 0.35 : 0.78})`;
+      sctx.lineWidth = 1.6; sctx.stroke();
       sctx.restore();
 
-      // Floating Plane B
+      // Miniature UI Header & Live Spectral Bars inside Card A
+      sctx.fillStyle = `rgb(${clamp(82 + aB)}, ${clamp(236 + aB)}, ${clamp(218 + aB)})`;
+      sctx.beginPath(); sctx.arc(66, 94, 3.8, 0, Math.PI * 2); sctx.fill();
+      sctx.fillStyle = "rgba(236, 246, 255, 0.88)"; sctx.font = "600 11px Menlo, monospace"; sctx.textAlign = "left";
+      sctx.fillText(LANG === "zh" ? "前景组 A · 频谱卡片" : "GROUP A · SPECTRUM", 77, 98);
+      sctx.textAlign = "right";
+      sctx.fillStyle = `rgb(${clamp(86 + aB)}, ${clamp(238 + aB)}, ${clamp(220 + aB)})`;
+      sctx.fillText(aShift === 0 ? "Δ = 0" : (aShift > 0 ? "+Δ" : "−Δ"), 264, 98);
+      for (let bi = 0; bi < 10; bi++) {
+        const bh = 22 + Math.abs(Math.sin(t * 0.11 + bi * 0.65)) * 58;
+        sctx.fillStyle = `rgba(${clamp(66 + aB)}, ${clamp(226 + aB)}, ${clamp(210 + aB)}, ${0.42 + (bi % 3) * 0.18})`;
+        roundRect(sctx, 64 + bi * 20, 212 - bh, 12, bh, 3); sctx.fill();
+      }
+      // Subtle micro-waveform footer inside Card A
+      sctx.strokeStyle = `rgba(${clamp(110 + aB)}, ${clamp(242 + aB)}, ${clamp(228 + aB)}, 0.78)`;
+      sctx.lineWidth = 1.5; sctx.beginPath();
+      for (let wx = 0; wx <= 196; wx += 4) {
+        const wy = 242 + Math.sin(wx * 0.08 + t * 0.16) * 8;
+        if (wx === 0) sctx.moveTo(66 + wx, wy); else sctx.lineTo(66 + wx, wy);
+      }
+      sctx.stroke();
+
+      // Sleek Miniature Code-Rendered Card B (Vector Geometry Widget · Group B)
       sctx.save();
-      sctx.shadowColor = `rgba(${clamp(150 + bB)}, ${clamp(132 + bB)}, ${clamp(255 + bB)}, 0.32)`;
-      sctx.shadowBlur = 30;
-      roundRect(sctx, 332, 90, 200, 170, 20);
-      const gB = sctx.createLinearGradient(332, 90, 532, 260);
-      gB.addColorStop(0, `rgb(${clamp(138 + bB)}, ${clamp(148 + bB)}, ${clamp(252 + bB)})`);
-      gB.addColorStop(1, `rgb(${clamp(86 + bB)}, ${clamp(82 + bB)}, ${clamp(198 + bB)})`);
+      sctx.shadowColor = `rgba(${clamp(118 + bB)}, ${clamp(138 + bB)}, ${clamp(255 + bB)}, ${bShift > 0 ? 0.38 : 0.16})`;
+      sctx.shadowBlur = 24;
+      roundRect(sctx, 320, 74, 232, 198, 16);
+      const gB = sctx.createLinearGradient(320, 74, 552, 272);
+      gB.addColorStop(0, `rgb(${clamp(20 + Math.round(bB * 0.45))}, ${clamp(24 + Math.round(bB * 0.5))}, ${clamp(48 + Math.round(bB * 0.75))})`);
+      gB.addColorStop(1, `rgb(${clamp(12 + Math.round(bB * 0.3))}, ${clamp(14 + Math.round(bB * 0.35))}, ${clamp(30 + Math.round(bB * 0.55))})`);
       sctx.fillStyle = gB; sctx.fill();
-      sctx.strokeStyle = "rgba(255,255,255,0.34)"; sctx.lineWidth = 1.2; sctx.stroke();
+      sctx.strokeStyle = `rgba(${clamp(128 + bB)}, ${clamp(148 + bB)}, ${clamp(255 + bB)}, ${bShift === 0 ? 0.35 : 0.78})`;
+      sctx.lineWidth = 1.6; sctx.stroke();
       sctx.restore();
 
-      sctx.fillStyle = "#05070C"; sctx.font = "600 14px -apple-system, sans-serif"; sctx.textAlign = "center";
-      sctx.fillText(LANG === "zh" ? "前景组 A" : "Object Group A", 168, 164);
-      sctx.fillText(LANG === "zh" ? "前景组 B" : "Object Group B", 432, 164);
-      sctx.font = "600 13px Menlo, monospace";
-      sctx.fillText(aShift === 0 ? "Δ = 0" : (aShift > 0 ? "+Δ" : "−Δ"), 168, 189);
-      sctx.fillText(bShift === 0 ? "Δ = 0" : (bShift > 0 ? "+Δ" : "−Δ"), 432, 189);
+      // Miniature UI Header & Rotating Orbital Vector Diagram inside Card B
+      sctx.fillStyle = `rgb(${clamp(132 + bB)}, ${clamp(156 + bB)}, ${clamp(255 + bB)})`;
+      sctx.beginPath(); sctx.arc(338, 94, 3.8, 0, Math.PI * 2); sctx.fill();
+      sctx.fillStyle = "rgba(236, 246, 255, 0.88)"; sctx.font = "600 11px Menlo, monospace"; sctx.textAlign = "left";
+      sctx.fillText(LANG === "zh" ? "前景组 B · 向量卡片" : "GROUP B · VECTOR", 349, 98);
+      sctx.textAlign = "right";
+      sctx.fillStyle = `rgb(${clamp(142 + bB)}, ${clamp(162 + bB)}, ${clamp(255 + bB)})`;
+      sctx.fillText(bShift === 0 ? "Δ = 0" : (bShift > 0 ? "+Δ" : "−Δ"), 536, 98);
+      const cxB = 436, cyB = 184;
+      for (let ri = 1; ri <= 3; ri++) {
+        sctx.strokeStyle = `rgba(${clamp(132 + bB)}, ${clamp(154 + bB)}, ${clamp(255 + bB)}, ${0.18 + ri * 0.11})`;
+        sctx.lineWidth = 1.2; sctx.beginPath(); sctx.arc(cxB, cyB, ri * 20, 0, Math.PI * 2); sctx.stroke();
+      }
+      // Rotating isometric hexagon + glowing nodes
+      const rotH = t * 0.035;
+      sctx.strokeStyle = `rgba(${clamp(158 + bB)}, ${clamp(178 + bB)}, ${clamp(255 + bB)}, 0.86)`;
+      sctx.lineWidth = 1.8; sctx.beginPath();
+      for (let k = 0; k < 6; k++) {
+        const ang = rotH + k * (Math.PI / 3);
+        const hx = cxB + Math.cos(ang) * 46, hy = cyB + Math.sin(ang) * 34;
+        if (k === 0) sctx.moveTo(hx, hy); else sctx.lineTo(hx, hy);
+      }
+      sctx.closePath(); sctx.stroke();
+      sctx.fillStyle = `rgb(${clamp(170 + bB)}, ${clamp(194 + bB)}, ${clamp(255 + bB)})`;
+      sctx.beginPath(); sctx.arc(cxB + Math.cos(rotH) * 46, cyB + Math.sin(rotH) * 34, 4.5, 0, Math.PI * 2); sctx.fill();
+      sctx.beginPath(); sctx.arc(cxB + Math.cos(rotH + Math.PI) * 46, cyB + Math.sin(rotH + Math.PI) * 34, 4.5, 0, Math.PI * 2); sctx.fill();
 
       sctx.fillStyle = "rgba(244,245,247,0.78)"; sctx.font = "500 12px -apple-system, sans-serif"; sctx.textAlign = "left";
       sctx.fillText(
@@ -1238,12 +1354,136 @@
     wire("copy-cli", "cli-code", "copy_cli");
   }
 
+  function initFrontier3D() {
+    const section = document.getElementById("frontier-3d");
+    if (!section) return;
+
+    const ATTACK_KEYS = [
+      "showcase_crf17_audio",
+      "crf28",
+      "hevc_crf30",
+      "rot180_crf28",
+      "hqdn3d_spatial_crf28",
+      "pip_overlay_crf28",
+      "deflicker_crf28",
+      "crop10_480p_crf28",
+    ];
+    const DEMOS = [
+      { id: "5", vidId: "f3d-vid-5", gridId: "f3d-attacks-5", readId: "f3d-readout-5", defaultZ: 3.8419, defaultBits: 32, overrides: { pip_overlay_crf28: { z: 3.8419, bits: 28 } }, branch: "global" },
+      { id: "1", vidId: "f3d-vid-1", gridId: "f3d-attacks-1", readId: "f3d-readout-1", defaultZ: 3.8419, defaultBits: 32, overrides: {}, branch: "global" },
+      { id: "2", vidId: "f3d-vid-2", gridId: "f3d-attacks-2", readId: "f3d-readout-2", defaultZ: 3.8419, defaultBits: 32, overrides: {}, branch: "global" },
+      { id: "3", vidId: "f3d-vid-3", gridId: "f3d-attacks-3", readId: "f3d-readout-3", defaultZ: 3.8419, defaultBits: 32, overrides: {}, branch: "global" },
+      { id: "4", vidId: "f3d-vid-4", gridId: "f3d-attacks-4", readId: "f3d-readout-4", defaultZ: 3.8419, defaultBits: 32, overrides: { pip_overlay_crf28: { z: 3.6683, bits: 18 } }, branch: "global" },
+    ];
+    const activeAtk = { "5": "showcase_crf17_audio", "1": "showcase_crf17_audio", "2": "showcase_crf17_audio", "3": "showcase_crf17_audio", "4": "showcase_crf17_audio" };
+    const videos = DEMOS.map((d) => document.getElementById(d.vidId)).filter(Boolean);
+
+    function syncBtnLabels() {
+      section.querySelectorAll(".f3d-play-btn").forEach((btn) => {
+        const v = document.getElementById(btn.dataset.vid);
+        if (!v) return;
+        btn.textContent = v.paused ? T().f3d_play : T().f3d_pause;
+      });
+      section.querySelectorAll(".f3d-audio-btn").forEach((btn) => {
+        const v = document.getElementById(btn.dataset.vid);
+        if (!v) return;
+        const live = !v.muted;
+        btn.classList.toggle("is-live", live);
+        btn.textContent = live ? T().f3d_mute : T().f3d_unmute;
+      });
+    }
+
+    function renderAttackGrids() {
+      const names = T().f3d_atk_names || {};
+      const descs = T().f3d_atk_descs || {};
+      DEMOS.forEach((d) => {
+        const grid = document.getElementById(d.gridId);
+        const read = document.getElementById(d.readId);
+        if (!grid || !read) return;
+        const cur = activeAtk[d.id];
+        grid.innerHTML = "";
+        ATTACK_KEYS.forEach((ak) => {
+          const ov = (d.overrides && d.overrides[ak]) || null;
+          const zVal = ov ? ov.z : d.defaultZ;
+          const bVal = ov ? ov.bits : d.defaultBits;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "f3d-atk-chip" + (ak === cur ? " active" : "");
+          btn.innerHTML = `<span>${names[ak] || ak}</span><strong>${bVal}/32 ✓</strong>`;
+          const select = () => {
+            activeAtk[d.id] = ak;
+            grid.querySelectorAll(".f3d-atk-chip").forEach((c) => c.classList.toggle("active", c === btn));
+            read.innerHTML = T().f3d_readout(names[ak] || ak, descs[ak] || "", zVal, bVal, d.branch);
+          };
+          btn.addEventListener("mouseenter", select);
+          btn.addEventListener("click", select);
+          grid.appendChild(btn);
+        });
+        const curOv = (d.overrides && d.overrides[cur]) || null;
+        read.innerHTML = T().f3d_readout(names[cur] || cur, descs[cur] || "", curOv ? curOv.z : d.defaultZ, curOv ? curOv.bits : d.defaultBits, d.branch);
+      });
+      syncBtnLabels();
+    }
+
+    section.querySelectorAll(".f3d-play-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const v = document.getElementById(btn.dataset.vid);
+        if (!v) return;
+        if (v.paused) { v.play().catch(() => {}); } else { v.pause(); }
+        syncBtnLabels();
+      });
+    });
+
+    section.querySelectorAll(".f3d-audio-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const v = document.getElementById(btn.dataset.vid);
+        if (!v) return;
+        const willUnmute = v.muted;
+        videos.forEach((other) => { if (other !== v) other.muted = true; });
+        v.muted = !willUnmute;
+        if (willUnmute && v.paused) { v.play().catch(() => {}); }
+        syncBtnLabels();
+      });
+    });
+
+    videos.forEach((v) => {
+      v.addEventListener("play", syncBtnLabels);
+      v.addEventListener("pause", syncBtnLabels);
+      v.addEventListener("volumechange", syncBtnLabels);
+    });
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            videos.forEach((v) => {
+              if (en.isIntersecting) {
+                v.play().catch(() => {});
+              } else {
+                v.pause();
+              }
+            });
+          });
+        },
+        { threshold: 0.15 }
+      );
+      io.observe(section);
+    }
+
+    onLangChange(renderAttackGrids);
+    renderAttackGrids();
+  }
+
   initSurfaceFeel();
   initMonumentalOpening();
+  initFrontier3D();
   initBlindDuel();
   initPhysicsLab();
   initProof();
   initSystems();
   initCopy();
+  if (typeof window.initV6PhysicsSanctuary === "function") {
+    window.initV6PhysicsSanctuary(document.getElementById("sanctuary"), document.getElementById("sanctuary-canvas"));
+  }
   applyLanguage(LANG);
 })();
