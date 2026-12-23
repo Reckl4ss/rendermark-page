@@ -168,23 +168,30 @@
     <section class="frontier-3d-chapter" id="frontier-3d">
       <div class="wrap">
         <div class="chapter-head reveal">
-          <p class="ch-kicker" data-i18n="f3d_k">Out-of-Domain 4-Engine Generalization · Three.js WebGL PBR + Blender EEVEE · Frozen Cutoff 2.2662</p>
-          <h2 class="ch-h2" data-i18n="f3d_h">Beyond 2D canvas. Native 3D &amp; WebGL game provenance.</h2>
+          <p class="ch-kicker" data-i18n="f3d_k">Frontier-10 Extended Multi-Engine Benchmark · 4 Rendering Engines · Frozen Cutoff 2.2662</p>
+          <h2 class="ch-h2" data-i18n="f3d_h">Beyond 2D canvas. Frontier-10 cross-engine provenance suite.</h2>
           <p class="ch-sub" data-i18n="f3d_sub">
-            Five completely distinct 1080p pure-code 3D worlds across Three.js WebGL PBR + custom GLSL and Blender EEVEE (10.67 s @ 30 fps, 48 kHz audio)—scored zero-shot under the exact frozen 1%-FPR Stage 11 cutoff without retraining.
+            Ten completely distinct 1080p pure-code worlds spanning Three.js WebGL PBR + custom GLSL (3), Blender EEVEE 3D (5), Swiss Editorial HTML/SVG (1), and Cinematic Manim/Cairo (1) (10.67 s @ 30 fps, 48 kHz audio)—scored zero-shot under the frozen 1%-FPR Stage 11 cutoff without retraining.
           </p>
         </div>
 
         <div class="f3d-summary-strip reveal">
-          <div class="f3d-pill"><span class="mono f3d-pv">5 Worlds · 4 Engines</span><span data-i18n="f3d_s1">HTML + Manim + Blender 3D + Three.js WebGL</span></div>
-          <div class="f3d-pill"><span class="mono f3d-pv">40 / 40</span><span data-i18n="f3d_s2">Blind Detections (38/40 Exact 32/32 Bits)</span></div>
-          <div class="f3d-pill"><span class="mono f3d-pv">0 / 25</span><span data-i18n="f3d_s3">Wrong-Key False Positives (Max z = 1.227)</span></div>
-          <div class="f3d-pill"><span class="mono f3d-pv">45.6–48.7 dB</span><span data-i18n="f3d_s4">Zero-Grain Ch2 PSNR Across All 5 Worlds</span></div>
+          <div class="f3d-pill"><span class="mono f3d-pv">10 Worlds · 4 Engines</span><span data-i18n="f3d_s1">5 Blender 3D + 3 Three.js WebGL + 1 HTML/SVG + 1 Manim</span></div>
+          <div class="f3d-pill"><span class="mono f3d-pv">80 / 80</span><span data-i18n="f3d_s2">Blind Detections (77/80 Exact 32/32 Bits)</span></div>
+          <div class="f3d-pill"><span class="mono f3d-pv">1 / 50</span><span data-i18n="f3d_s3">Wrong-Key FP (2.0% @ Calibrated 1%-FPR Cutoff)</span></div>
+          <div class="f3d-pill"><span class="mono f3d-pv">45.6–52.2 dB</span><span data-i18n="f3d_s4">Mean 47.65 dB PSNR · 0.00000 FlatVar on Vector</span></div>
+        </div>
+
+        <div class="seg-dark reveal" id="f3d-filter-tabs" role="tablist" style="margin: 0 auto 24px; width: fit-content;">
+          <button type="button" class="sbtn active" data-engine="all" data-i18n="f3d_flt_all">All 10 Worlds</button>
+          <button type="button" class="sbtn" data-engine="webgl" data-i18n="f3d_flt_webgl">Three.js WebGL (3)</button>
+          <button type="button" class="sbtn" data-engine="blender" data-i18n="f3d_flt_blender">Blender 3D (5)</button>
+          <button type="button" class="sbtn" data-engine="vector" data-i18n="f3d_flt_vector">HTML/SVG &amp; Manim (2)</button>
         </div>
 
         <div class="f3d-grid">
           <!-- FEATURED HERO DEMO 05: SINGLE-FILE THREE.JS WEBGL PBR + GLSL GAME -->
-          <article class="f3d-card is-hero spotlight-card reveal" data-demo-id="demo5">
+          <article class="f3d-card is-hero spotlight-card reveal" data-demo-id="demo5" data-engine="webgl">
             <div class="f3d-card-head">
               <div>
                 <span class="f3d-badge mono amber" data-i18n="f3d_d5_tag">DEMO 05 · SINGLE-FILE THREE.JS WEBGL PBR + GLSL · ORIGINAL 3D GAME</span>
@@ -247,7 +254,177 @@
           </article>
 
           <!-- DEMO 01: DARK FLAT-TABLET 3D ONE-TAKE -->
-          <article class="f3d-card spotlight-card reveal" data-demo-id="demo1">
+          <!-- DEMO 06: AEROVANE ALPINE FLIGHT WEBGL GAME -->
+          <article class="f3d-card spotlight-card reveal" data-demo-id="demo6" data-engine="webgl">
+            <div class="f3d-card-head">
+              <div>
+                <span class="f3d-badge mono amber" data-i18n="f3d_d6_tag">DEMO 06 · SINGLE-FILE THREE.JS WEBGL PBR · ALPINE FLIGHT GAME</span>
+                <h3 class="f3d-title" data-i18n="f3d_d6_title">AEROVANE // Alpine Relay 32 — Golden-Hour Sailplane Flight</h3>
+              </div>
+              <div class="f3d-ctrls">
+                <button type="button" class="fchip f3d-play-btn" data-vid="f3d-vid-6" data-i18n="f3d_pause">Pause</button>
+                <button type="button" class="fchip f3d-audio-btn" data-vid="f3d-vid-6" data-i18n="f3d_unmute">Sound Off</button>
+              </div>
+            </div>
+            <div class="f3d-stage">
+              <video id="f3d-vid-6" src="assets/videos/demo6_webgl_aerovane_en_rendermark.mp4" poster="assets/videos/demo6_webgl_aerovane_poster.jpg" loop muted playsinline controls preload="metadata"></video>
+            </div>
+            <p class="f3d-desc" data-i18n="f3d_d6_desc">
+              Single-file Three.js WebGL PBR golden-hour Alpine canyon: snow-dusted Dolomite peaks, steel suspension bridge, drifting volumetric cloud banks, first-person glass-canopy avionics cockpit, and summit RELAY-32 flyby lock.
+            </p>
+            <div class="f3d-metrics">
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_psnr">Ch2 PSNR</span><span class="mono f3d-mv good">45.70 dB</span></div>
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_ver">Attacks Passed</span><span class="mono f3d-mv good">8 / 8 (32b)</span></div>
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_wk">Wrong-Key Max z</span><span class="mono f3d-mv">1.870</span></div>
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_mot">Mean Motion</span><span class="mono f3d-mv">6.19</span></div>
+            </div>
+            <div class="f3d-atk-wrap">
+              <div class="f3d-atk-head">
+                <span class="mono-xs dim" data-i18n="f3d_atk_lbl">8-Condition Blind Verification (Click / Hover)</span>
+                <span class="mono-xs accent">8/8 z = 3.842 ≥ 2.2662</span>
+              </div>
+              <div class="f3d-atk-grid" id="f3d-attacks-6"></div>
+              <div class="f3d-readout mono-xs" id="f3d-readout-6"></div>
+            </div>
+          </article>
+
+          <!-- DEMO 07: SOLARIS PAVILION ARCHITECTURAL CAUSTICS WEBGL -->
+          <article class="f3d-card spotlight-card reveal" data-demo-id="demo7" data-engine="webgl">
+            <div class="f3d-card-head">
+              <div>
+                <span class="f3d-badge mono sky" data-i18n="f3d_d7_tag">DEMO 07 · SINGLE-FILE THREE.JS WEBGL PBR · DAYLIGHT ARCHVIZ</span>
+                <h3 class="f3d-title" data-i18n="f3d_d7_title">SOLARIS PAVILION // Caustic Gallery 32 — Travertine &amp; Water</h3>
+              </div>
+              <div class="f3d-ctrls">
+                <button type="button" class="fchip f3d-play-btn" data-vid="f3d-vid-7" data-i18n="f3d_pause">Pause</button>
+                <button type="button" class="fchip f3d-audio-btn" data-vid="f3d-vid-7" data-i18n="f3d_unmute">Sound Off</button>
+              </div>
+            </div>
+            <div class="f3d-stage">
+              <video id="f3d-vid-7" src="assets/videos/demo7_webgl_solaris_en_rendermark.mp4" poster="assets/videos/demo7_webgl_solaris_poster.jpg" loop muted playsinline controls preload="metadata"></video>
+            </div>
+            <p class="f3d-desc" data-i18n="f3d_d7_desc">
+              Sun-drenched Mediterranean travertine colonnade rendered in pure Three.js PBR + custom GLSL water caustics, planar pool reflections, louvered sun shadows, and an engraved bronze-and-crystal kinetic astrolabe.
+            </p>
+            <div class="f3d-metrics">
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_psnr">Ch2 PSNR</span><span class="mono f3d-mv good">45.61 dB</span></div>
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_ver">Attacks Passed</span><span class="mono f3d-mv good">8 / 8 (7×32b)</span></div>
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_wk">Wrong-Key Max z</span><span class="mono f3d-mv">1.992</span></div>
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_mot">Mean Motion</span><span class="mono f3d-mv">10.73</span></div>
+            </div>
+            <div class="f3d-atk-wrap">
+              <div class="f3d-atk-head">
+                <span class="mono-xs dim" data-i18n="f3d_atk_lbl">8-Condition Blind Verification (Click / Hover)</span>
+                <span class="mono-xs accent">8/8 z = 3.842 ≥ 2.2662</span>
+              </div>
+              <div class="f3d-atk-grid" id="f3d-attacks-7"></div>
+              <div class="f3d-readout mono-xs" id="f3d-readout-7"></div>
+            </div>
+          </article>
+
+          <!-- DEMO 08: LUMINA PRISM SWISS DAYLIGHT BLENDER 3D -->
+          <article class="f3d-card spotlight-card reveal" data-demo-id="demo8" data-engine="blender">
+            <div class="f3d-card-head">
+              <div>
+                <span class="f3d-badge mono gold" data-i18n="f3d_d8_tag">DEMO 08 · BLENDER EEVEE · SWISS ALABASTER OPTICAL LAB</span>
+                <h3 class="f3d-title" data-i18n="f3d_d8_title">LUMINA PRISM // Daylight Optical Bench 32 — Spectral Dispersion</h3>
+              </div>
+              <div class="f3d-ctrls">
+                <button type="button" class="fchip f3d-play-btn" data-vid="f3d-vid-8" data-i18n="f3d_pause">Pause</button>
+                <button type="button" class="fchip f3d-audio-btn" data-vid="f3d-vid-8" data-i18n="f3d_unmute">Sound Off</button>
+              </div>
+            </div>
+            <div class="f3d-stage">
+              <video id="f3d-vid-8" src="assets/videos/demo8_3d_lumina_en_rendermark.mp4" poster="assets/videos/demo8_3d_lumina_poster.jpg" loop muted playsinline controls preload="metadata"></video>
+            </div>
+            <p class="f3d-desc" data-i18n="f3d_d8_desc">
+              High-key Swiss alabaster industrial studio with CNC vernier optical rails, dark-field flint glass equilateral prism, 6 separated spectral dispersion beams, sliding biconvex lens carriage, and porcelain spectrometer target.
+            </p>
+            <div class="f3d-metrics">
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_psnr">Ch2 PSNR</span><span class="mono f3d-mv good">45.66 dB</span></div>
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_ver">Attacks Passed</span><span class="mono f3d-mv good">8 / 8 (32b)</span></div>
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_wk">Wrong-Key Max z</span><span class="mono f3d-mv">1.043</span></div>
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_mot">Mean Motion</span><span class="mono f3d-mv">2.01</span></div>
+            </div>
+            <div class="f3d-atk-wrap">
+              <div class="f3d-atk-head">
+                <span class="mono-xs dim" data-i18n="f3d_atk_lbl">8-Condition Blind Verification (Click / Hover)</span>
+                <span class="mono-xs accent">8/8 z = 3.842 ≥ 2.2662</span>
+              </div>
+              <div class="f3d-atk-grid" id="f3d-attacks-8"></div>
+              <div class="f3d-readout mono-xs" id="f3d-readout-8"></div>
+            </div>
+          </article>
+
+          <!-- DEMO 09: ATLAS TELEMETRY SWISS EDITORIAL HTML/SVG -->
+          <article class="f3d-card spotlight-card reveal" data-demo-id="demo9" data-engine="vector">
+            <div class="f3d-card-head">
+              <div>
+                <span class="f3d-badge mono" data-i18n="f3d_d9_tag">DEMO 09 · HTML5 / SVG · ZERO-GRAIN OBJECT CARRIER</span>
+                <h3 class="f3d-title" data-i18n="f3d_d9_title">ATLAS TELEMETRY // Swiss Editorial Provenance Atlas</h3>
+              </div>
+              <div class="f3d-ctrls">
+                <button type="button" class="fchip f3d-play-btn" data-vid="f3d-vid-9" data-i18n="f3d_pause">Pause</button>
+                <button type="button" class="fchip f3d-audio-btn" data-vid="f3d-vid-9" data-i18n="f3d_unmute">Sound Off</button>
+              </div>
+            </div>
+            <div class="f3d-stage">
+              <video id="f3d-vid-9" src="assets/videos/demo9_html_atlas_en_rendermark.mp4" poster="assets/videos/demo9_html_atlas_poster.jpg" loop muted playsinline controls preload="metadata"></video>
+            </div>
+            <p class="f3d-desc" data-i18n="f3d_d9_desc">
+              Ivory-paper Swiss editorial data journalism with rotating orthographic globe, log-scale compute curve, and 4-engine radial resilience chart—embedded in official zero-mean object mode (FlatVar = 0.000000 on paper backdrop).
+            </p>
+            <div class="f3d-metrics">
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_psnr">Clip PSNR</span><span class="mono f3d-mv good">51.56 dB</span></div>
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_ver">Attacks Passed</span><span class="mono f3d-mv good">8 / 8 (32b)</span></div>
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_wk">Wrong-Key Max z</span><span class="mono f3d-mv">0.363</span></div>
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_flatvar">Flat-Field Var</span><span class="mono f3d-mv good">0.00000</span></div>
+            </div>
+            <div class="f3d-atk-wrap">
+              <div class="f3d-atk-head">
+                <span class="mono-xs dim" data-i18n="f3d_atk_lbl">8-Condition Blind Verification (Click / Hover)</span>
+                <span class="mono-xs accent">8/8 object · 32/32 exact</span>
+              </div>
+              <div class="f3d-atk-grid" id="f3d-attacks-9"></div>
+              <div class="f3d-readout mono-xs" id="f3d-readout-9"></div>
+            </div>
+          </article>
+
+          <!-- DEMO 10: SPECTRAL FLOW CINEMATIC MANIM/CAIRO -->
+          <article class="f3d-card spotlight-card reveal" data-demo-id="demo10" data-engine="vector">
+            <div class="f3d-card-head">
+              <div>
+                <span class="f3d-badge mono sky" data-i18n="f3d_d10_tag">DEMO 10 · MANIM / CAIRO · ZERO-GRAIN OBJECT CARRIER</span>
+                <h3 class="f3d-title" data-i18n="f3d_d10_title">SPECTRAL FLOW // Eigen-Manifold &amp; Gram Invariance</h3>
+              </div>
+              <div class="f3d-ctrls">
+                <button type="button" class="fchip f3d-play-btn" data-vid="f3d-vid-10" data-i18n="f3d_pause">Pause</button>
+                <button type="button" class="fchip f3d-audio-btn" data-vid="f3d-vid-10" data-i18n="f3d_unmute">Sound Off</button>
+              </div>
+            </div>
+            <div class="f3d-stage">
+              <video id="f3d-vid-10" src="assets/videos/demo10_manim_spectral_en_rendermark.mp4" poster="assets/videos/demo10_manim_spectral_poster.jpg" loop muted playsinline controls preload="metadata"></video>
+            </div>
+            <p class="f3d-desc" data-i18n="f3d_d10_desc">
+              1080p museum-obsidian Cairo vector cinema demonstrating continuous singular-value deformation, live 180° rotation Gram invariance, and anti-phase carrier lock with 0.000000 obsidian backdrop noise.
+            </p>
+            <div class="f3d-metrics">
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_psnr">Clip PSNR</span><span class="mono f3d-mv good">52.17 dB</span></div>
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_ver">Attacks Passed</span><span class="mono f3d-mv good">8 / 8 (32b)</span></div>
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_wk">Wrong-Key FP</span><span class="mono f3d-mv">1 / 5</span></div>
+              <div class="f3d-m"><span class="mt-k" data-i18n="f3d_m_flatvar">Flat-Field Var</span><span class="mono f3d-mv good">0.00000</span></div>
+            </div>
+            <div class="f3d-atk-wrap">
+              <div class="f3d-atk-head">
+                <span class="mono-xs dim" data-i18n="f3d_atk_lbl">8-Condition Blind Verification (Click / Hover)</span>
+                <span class="mono-xs accent">8/8 z = 3.297 · 32/32 exact</span>
+              </div>
+              <div class="f3d-atk-grid" id="f3d-attacks-10"></div>
+              <div class="f3d-readout mono-xs" id="f3d-readout-10"></div>
+            </div>
+          </article>
+
+          <article class="f3d-card spotlight-card reveal" data-demo-id="demo1" data-engine="blender">
             <div class="f3d-card-head">
               <div>
                 <span class="f3d-badge mono" data-i18n="f3d_d1_tag">DEMO 01 · BLENDER EEVEE · DARK STUDIO ONE-TAKE</span>
@@ -306,7 +483,7 @@
           </article>
 
           <!-- DEMO 02: SUNLIT 3D PLATFORMER GAMEPLAY -->
-          <article class="f3d-card spotlight-card reveal" data-demo-id="demo2">
+          <article class="f3d-card spotlight-card reveal" data-demo-id="demo2" data-engine="blender">
             <div class="f3d-card-head">
               <div>
                 <span class="f3d-badge mono sky" data-i18n="f3d_d2_tag">DEMO 02 · BLENDER EEVEE · SUNLIT 3D PLATFORMER</span>
@@ -365,7 +542,7 @@
           </article>
 
           <!-- DEMO 03: KINETIC RUBE-GOLDBERG MARBLE MACHINE -->
-          <article class="f3d-card spotlight-card reveal" data-demo-id="demo3">
+          <article class="f3d-card spotlight-card reveal" data-demo-id="demo3" data-engine="blender">
             <div class="f3d-card-head">
               <div>
                 <span class="f3d-badge mono warm" data-i18n="f3d_d3_tag">DEMO 03 · BLENDER EEVEE · SCANDINAVIAN KINETIC 3D</span>
@@ -424,7 +601,7 @@
           </article>
 
           <!-- DEMO 04: LUXURY SWISS HOROLOGY MACRO -->
-          <article class="f3d-card spotlight-card reveal" data-demo-id="demo4">
+          <article class="f3d-card spotlight-card reveal" data-demo-id="demo4" data-engine="blender">
             <div class="f3d-card-head">
               <div>
                 <span class="f3d-badge mono gold" data-i18n="f3d_d4_tag">DEMO 04 · BLENDER EEVEE · LUXURY MACRO HOROLOGY</span>
@@ -484,7 +661,7 @@
         </div>
 
         <p class="f3d-scope-note reveal" data-i18n="f3d_scope">
-          Scope separation: These 5 Three.js WebGL PBR + Blender EEVEE 3D demos are out-of-domain generalization showcases evaluated zero-shot under the frozen 1%-FPR cutoff (2.2662); they are reported separately from the frozen 30-scene HTML/SVG + Manim paper benchmark below.
+          Scope separation: These 10 Frontier-10 worlds (5 Blender 3D, 3 Three.js WebGL PBR, 1 HTML5/SVG, 1 Manim/Cairo) form our out-of-domain multi-engine extended dataset evaluated zero-shot under the frozen 1%-FPR cutoff (2.2662); they are reported separately from the frozen 30-scene ACL main benchmark below.
         </p>
       </div>
     </section>
@@ -911,7 +1088,7 @@ PYTHONPATH=. python3 -m unittest discover -s tests -p "test_*.py"</pre>
   <script src="three.min.js"></script>
   <script src="v6_museum_scenes.js?v=v6-ferro"></script>
   <script src="data/benchmark_data.js?v=v6-ferro"></script>
-  <script src="data/i18n.js?v=v6-live"></script>
-  <script src="app.js?v=v6-loupe"></script>
+  <script src="data/i18n.js?v=v6-f10"></script>
+  <script src="app.js?v=v6-f10"></script>
 </body>
 </html>
