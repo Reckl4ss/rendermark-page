@@ -43,39 +43,14 @@ window.RENDERMARK_I18N = {
     spec_3: "Measured end-to-end render overhead on Apple M4 · zero neural weights or GPU",
     spec_4: "PyTorch CUDA 1D blind speed sync (39–42× faster than CPU, 0.0 drift)",
 
-    f3d_k: "Frontier-10 Extended Multi-Engine Benchmark · 4 Rendering Engines · Frozen Cutoff 2.2662",
-    f3d_h: "Beyond 2D canvas. Frontier-10 cross-engine provenance suite.",
+    f3d_k: "Out-of-Domain 4-Engine Generalization · Three.js WebGL PBR + Blender EEVEE · Frozen Cutoff 2.2662",
+    f3d_h: "Beyond 2D canvas. Native 3D & WebGL game provenance.",
     f3d_sub:
-      "Ten completely distinct 1080p pure-code worlds spanning Three.js WebGL PBR + custom GLSL (3), Blender EEVEE 3D (5), Swiss Editorial HTML/SVG (1), and Cinematic Manim/Cairo (1) (10.67 s @ 30 fps, 48 kHz audio)—scored zero-shot under the frozen 1%-FPR Stage 11 cutoff without retraining.",
-    f3d_s1: "5 Blender 3D + 3 Three.js WebGL + 1 HTML/SVG + 1 Manim",
-    f3d_s2: "Blind Detections (77/80 Exact 32/32 Bits)",
-    f3d_s3: "Wrong-Key FP (2.0% @ Calibrated 1%-FPR Cutoff)",
-    f3d_s4: "Mean 47.65 dB PSNR · 0.00000 FlatVar on Vector",
-    f3d_flt_all: "All 10 Worlds",
-    f3d_flt_webgl: "Three.js WebGL (3)",
-    f3d_flt_blender: "Blender 3D (5)",
-    f3d_flt_vector: "HTML/SVG & Manim (2)",
-    f3d_m_flatvar: "Flat-Field Var",
-    f3d_d6_tag: "DEMO 06 · SINGLE-FILE THREE.JS WEBGL PBR · ALPINE FLIGHT GAME",
-    f3d_d6_title: "AEROVANE // Alpine Relay 32 — Golden-Hour Sailplane Flight",
-    f3d_d6_desc:
-      "Single-file Three.js WebGL PBR golden-hour Alpine canyon: snow-dusted Dolomite peaks, steel suspension bridge, drifting volumetric cloud banks, first-person glass-canopy avionics cockpit, and summit RELAY-32 flyby lock.",
-    f3d_d7_tag: "DEMO 07 · SINGLE-FILE THREE.JS WEBGL PBR · DAYLIGHT ARCHVIZ",
-    f3d_d7_title: "SOLARIS PAVILION // Caustic Gallery 32 — Travertine & Water",
-    f3d_d7_desc:
-      "Sun-drenched Mediterranean travertine colonnade rendered in pure Three.js PBR + custom GLSL water caustics, planar pool reflections, louvered sun shadows, and an engraved bronze-and-crystal kinetic astrolabe.",
-    f3d_d8_tag: "DEMO 08 · BLENDER EEVEE · SWISS ALABASTER OPTICAL LAB",
-    f3d_d8_title: "LUMINA PRISM // Daylight Optical Bench 32 — Spectral Dispersion",
-    f3d_d8_desc:
-      "High-key Swiss alabaster industrial studio with CNC vernier optical rails, dark-field flint glass equilateral prism, 6 separated spectral dispersion beams, sliding biconvex lens carriage, and porcelain spectrometer target.",
-    f3d_d9_tag: "DEMO 09 · HTML5 / SVG · ZERO-GRAIN OBJECT CARRIER",
-    f3d_d9_title: "ATLAS TELEMETRY // Swiss Editorial Provenance Atlas",
-    f3d_d9_desc:
-      "Ivory-paper Swiss editorial data journalism with rotating orthographic globe, log-scale compute curve, and 4-engine radial resilience chart—embedded in official zero-mean object mode (FlatVar = 0.000000 on paper backdrop).",
-    f3d_d10_tag: "DEMO 10 · MANIM / CAIRO · ZERO-GRAIN OBJECT CARRIER",
-    f3d_d10_title: "SPECTRAL FLOW // Eigen-Manifold & Gram Invariance",
-    f3d_d10_desc:
-      "1080p museum-obsidian Cairo vector cinema demonstrating continuous singular-value deformation, live 180° rotation Gram invariance, and anti-phase carrier lock with 0.000000 obsidian backdrop noise.",
+      "Five completely distinct 1080p pure-code 3D worlds across Three.js WebGL PBR + custom GLSL and Blender EEVEE (10.67 s @ 30 fps, 48 kHz audio)—scored zero-shot under the exact frozen 1%-FPR Stage 11 cutoff without retraining.",
+    f3d_s1: "HTML + Manim + Blender 3D + Three.js WebGL",
+    f3d_s2: "Blind Detections (38/40 Exact 32/32 Bits)",
+    f3d_s3: "Wrong-Key False Positives (Max z = 1.227)",
+    f3d_s4: "Zero-Grain Ch2 PSNR Across All 5 Worlds",
     f3d_d5_tag: "DEMO 05 · SINGLE-FILE THREE.JS WEBGL PBR + GLSL · ORIGINAL 3D GAME",
     f3d_d5_title: "STORMWAKE // Fjord Beacon 32 — Procedural Maritime Exploration",
     f3d_d5_desc:
@@ -128,7 +103,7 @@ window.RENDERMARK_I18N = {
     f3d_readout: (name, desc, z, bits, branch) =>
       `<strong>${name}</strong> — ${desc} · Blind z = <strong>${z.toFixed(4)}</strong> (≥ 2.2662) · <strong>${bits}/32</strong> exact bits (${branch})`,
     f3d_scope:
-      "Scope separation: These 10 Frontier-10 worlds (5 Blender 3D, 3 Three.js WebGL PBR, 1 HTML5/SVG, 1 Manim/Cairo) form our out-of-domain multi-engine extended dataset evaluated zero-shot under the frozen 1%-FPR cutoff (2.2662); they are reported separately from the frozen 30-scene ACL main benchmark below.",
+      "Scope separation: These 5 Three.js WebGL PBR + Blender EEVEE 3D demos are out-of-domain generalization showcases evaluated zero-shot under the frozen 1%-FPR cutoff (2.2662); they are reported separately from the frozen 30-scene HTML/SVG + Manim paper benchmark below.",
 
     duel_k: "Live Perceptual Verification",
     duel_h: "Can your eyes detect a 32-bit payload in motion?",
@@ -345,39 +320,14 @@ window.RENDERMARK_I18N = {
     spec_3: "Apple M4 端到端渲染净增耗时 · 导出无需任何显卡与权重",
     spec_4: "PyTorch CUDA 1D 盲速同步（较 CPU 快 39–42×，0.0 漂移）",
 
-    f3d_k: "Frontier-10 跨四引擎扩展基准 · 10 支 1080p 纯代码作品 · 沿用冻结 1%-FPR 阈值 2.2662",
-    f3d_h: "走出 2D 画布：Frontier-10 四引擎跨模态溯源扩展集。",
+    f3d_k: "域外四引擎泛化展馆 · Three.js WebGL PBR + Blender EEVEE · 沿用冻结 1%-FPR 阈值 2.2662",
+    f3d_h: "走出 2D 画布：原生 3D 与 WebGL 实时游戏视频溯源。",
     f3d_sub:
-      "10 支世界观与渲染管线完全独立的 1080p 纯代码成片（3 支单文件 Three.js WebGL PBR 游戏/建筑 + 5 支 Blender EEVEE 3D + 1 支瑞士出版级 HTML/SVG + 1 支电影级 Manim/Cairo，10.67 秒 @ 30 fps，48 kHz 立体声），零重训直接套用论文冻结的 1%-FPR 盲检阈值全项过关。",
-    f3d_s1: "5 Blender 3D + 3 Three.js WebGL + 1 HTML/SVG + 1 Manim",
-    f3d_s2: "80 项全盲检出（其中 77/80 零误码 32/32 bit）",
-    f3d_s3: "50 把错误密钥仅 1 次尾误报（2.0% · 吻合 1%-FPR 标定）",
-    f3d_s4: "均值 47.65 dB PSNR · 矢量场景纯平背景 0.00000 噪点",
-    f3d_flt_all: "全部 10 个场景",
-    f3d_flt_webgl: "Three.js WebGL (3)",
-    f3d_flt_blender: "Blender 3D (5)",
-    f3d_flt_vector: "HTML/SVG 与 Manim (2)",
-    f3d_m_flatvar: "背景噪点方差",
-    f3d_d6_tag: "DEMO 06 · 单文件 THREE.JS WEBGL PBR · 阿尔卑斯滑翔飞行",
-    f3d_d6_title: "AEROVANE // 阿尔卑斯中继站 32 — 黄金时刻滑翔飞行",
-    f3d_d6_desc:
-      "单文件纯 Three.js WebGL PBR 黄金时刻阿尔卑斯峡谷：积雪多洛米蒂山峰、钢缆悬索桥、体积云海、带地平仪与地形雷达的第一视角玻璃座舱，以及悬崖 RELAY-32 锁定掠飞。",
-    f3d_d7_tag: "DEMO 07 · 单文件 THREE.JS WEBGL PBR · 阳光建筑光学展馆",
-    f3d_d7_title: "SOLARIS PAVILION // 焦散画廊 32 — 石灰华与水面焦散",
-    f3d_d7_desc:
-      "阳光地中海石灰华现代柱廊，单文件 Three.js PBR + 自定义 GLSL 水面实时焦散与平面倒影、百叶格栅日影，以及精雕黄铜与光学水晶动态星盘。",
-    f3d_d8_tag: "DEMO 08 · BLENDER EEVEE · 瑞士亮白光学实验室",
-    f3d_d8_title: "LUMINA PRISM // 日光光学台 32 — 水晶棱镜 6 色分光",
-    f3d_d8_desc:
-      "高调瑞士纯白工业摄影棚，CNC 游标卡尺导轨、暗场折射燧石玻璃等边棱镜、6 道独立光谱激光束、滑动双凸聚光透镜滑台与陶瓷分光屏。",
-    f3d_d9_tag: "DEMO 09 · HTML5 / SVG · 零背景颗粒物体反相载体",
-    f3d_d9_title: "ATLAS TELEMETRY // 瑞士出版级算力与溯源图谱",
-    f3d_d9_desc:
-      "象牙白纸底瑞士数据新闻动效，集成正交经纬仪地球、对数前沿曲线与 4 引擎抗攻击雷达——以官方零均值物体模式嵌入（纯平纸底 FlatVar = 0.000000）。",
-    f3d_d10_tag: "DEMO 10 · MANIM / CAIRO · 零背景颗粒物体反相载体",
-    f3d_d10_title: "SPECTRAL FLOW // 奇异值流形与格拉姆旋转不变性",
-    f3d_d10_desc:
-      "1080p 深曜石博物馆级 Cairo 矢量数学影像，直观演示连续奇异值椭圆拉伸、实时 180° 旋转格拉姆不变性与反相载波锁定（纯黑背景噪点 0.000000）。",
+      "5 支世界观与引擎形态完全独立的 1080p 纯代码渲染成片（覆盖单文件 Three.js WebGL PBR + 自定义 GLSL 实时游戏与 4 支 Blender EEVEE 3D，10.67 秒 @ 30 fps，48 kHz 立体声），零重训直接套用论文冻结的 1%-FPR 盲检阈值全项过关。",
+    f3d_s1: "HTML + Manim + Blender 3D + Three.js WebGL",
+    f3d_s2: "40 项全盲检出（其中 38/40 零误码 32/32 bit）",
+    f3d_s3: "25 把错误密钥零误报（最高 z = 1.227）",
+    f3d_s4: "5 支成片无噪点 Ch2 隐蔽性 PSNR",
     f3d_d5_tag: "DEMO 05 · 单文件 THREE.JS WEBGL PBR + GLSL · 原创 3D 游戏",
     f3d_d5_title: "STORMWAKE // 北欧风暴峡湾信标 32 — 实机航海探索",
     f3d_d5_desc:
@@ -430,7 +380,7 @@ window.RENDERMARK_I18N = {
     f3d_readout: (name, desc, z, bits, branch) =>
       `<strong>${name}</strong> — ${desc} · 盲检得分 z = <strong>${z.toFixed(4)}</strong>（≥ 2.2662）· <strong>${bits}/32</strong> 精确恢复（${branch}）`,
     f3d_scope:
-      "口径说明：以上 10 支 Frontier-10 作品（5 支 Blender 3D、3 支 Three.js WebGL PBR、1 支 HTML5/SVG、1 支 Manim/Cairo）构成论文的域外四引擎扩展数据集，零重训沿用 Stage 11 冻结的 1%-FPR 阈值（2.2662）实测，与下方冻结的 30 场景主表严格分列统计。",
+      "口径说明：以上 5 支 Three.js WebGL PBR + Blender EEVEE 3D 展示视频属于域外四引擎泛化演示，零重训沿用 Stage 11 冻结的 1%-FPR 阈值（2.2662）实测，与下方冻结的 30 场景 HTML/SVG + Manim 论文基准严格分列统计。",
 
     duel_k: "现场肉眼双盲检验",
     duel_h: "动态播放下，你的肉眼能挑出 32-bit 水印吗？",

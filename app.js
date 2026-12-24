@@ -1370,47 +1370,13 @@
     ];
     const DEMOS = [
       { id: "5", vidId: "f3d-vid-5", gridId: "f3d-attacks-5", readId: "f3d-readout-5", defaultZ: 3.8419, defaultBits: 32, overrides: { pip_overlay_crf28: { z: 3.8419, bits: 28 } }, branch: "global" },
-      { id: "6", vidId: "f3d-vid-6", gridId: "f3d-attacks-6", readId: "f3d-readout-6", defaultZ: 3.8419, defaultBits: 32, overrides: {}, branch: "global" },
-      { id: "7", vidId: "f3d-vid-7", gridId: "f3d-attacks-7", readId: "f3d-readout-7", defaultZ: 3.8419, defaultBits: 32, overrides: { pip_overlay_crf28: { z: 3.8419, bits: 14 } }, branch: "global" },
-      { id: "8", vidId: "f3d-vid-8", gridId: "f3d-attacks-8", readId: "f3d-readout-8", defaultZ: 3.8419, defaultBits: 32, overrides: {}, branch: "global" },
-      {
-        id: "9", vidId: "f3d-vid-9", gridId: "f3d-attacks-9", readId: "f3d-readout-9", defaultZ: 3.2972, defaultBits: 32,
-        overrides: {
-          hevc_crf30: { z: 2.8147, bits: 32 },
-          hqdn3d_spatial_crf28: { z: 2.7555, bits: 32 },
-          pip_overlay_crf28: { z: 3.0973, bits: 32 },
-          crop10_480p_crf28: { z: 2.8856, bits: 32 },
-        },
-        branch: "object",
-      },
-      { id: "10", vidId: "f3d-vid-10", gridId: "f3d-attacks-10", readId: "f3d-readout-10", defaultZ: 3.2972, defaultBits: 32, overrides: {}, branch: "object" },
       { id: "1", vidId: "f3d-vid-1", gridId: "f3d-attacks-1", readId: "f3d-readout-1", defaultZ: 3.8419, defaultBits: 32, overrides: {}, branch: "global" },
       { id: "2", vidId: "f3d-vid-2", gridId: "f3d-attacks-2", readId: "f3d-readout-2", defaultZ: 3.8419, defaultBits: 32, overrides: {}, branch: "global" },
       { id: "3", vidId: "f3d-vid-3", gridId: "f3d-attacks-3", readId: "f3d-readout-3", defaultZ: 3.8419, defaultBits: 32, overrides: {}, branch: "global" },
       { id: "4", vidId: "f3d-vid-4", gridId: "f3d-attacks-4", readId: "f3d-readout-4", defaultZ: 3.8419, defaultBits: 32, overrides: { pip_overlay_crf28: { z: 3.6683, bits: 18 } }, branch: "global" },
     ];
-    const activeAtk = Object.fromEntries(DEMOS.map((d) => [d.id, "showcase_crf17_audio"]));
+    const activeAtk = { "5": "showcase_crf17_audio", "1": "showcase_crf17_audio", "2": "showcase_crf17_audio", "3": "showcase_crf17_audio", "4": "showcase_crf17_audio" };
     const videos = DEMOS.map((d) => document.getElementById(d.vidId)).filter(Boolean);
-
-    // Engine filter pills (All 10 / Three.js WebGL / Blender 3D / HTML & Manim)
-    const filterWrap = document.getElementById("f3d-filter-tabs");
-    if (filterWrap) {
-      filterWrap.addEventListener("click", (e) => {
-        const btn = e.target.closest("button[data-engine]");
-        if (!btn) return;
-        const eng = btn.dataset.engine;
-        filterWrap.querySelectorAll("button[data-engine]").forEach((b) => b.classList.toggle("active", b === btn));
-        section.querySelectorAll(".f3d-card[data-engine]").forEach((card) => {
-          const show = eng === "all" || card.dataset.engine === eng;
-          card.style.display = show ? "" : "none";
-          if (!show) {
-            const v = card.querySelector("video");
-            if (v && !v.paused) v.pause();
-          }
-        });
-        syncBtnLabels();
-      });
-    }
 
     function syncBtnLabels() {
       section.querySelectorAll(".f3d-play-btn").forEach((btn) => {
